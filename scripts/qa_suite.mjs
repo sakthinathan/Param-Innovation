@@ -89,4 +89,16 @@ const finalScene = content.scenes.find((s) => s.id === 'final');
 assert.equal(finalScene.banner, 'THE GREATEST SUPERPOWER IS KNOWLEDGE. USE IT WISELY.');
 assert.ok(manifest.vo.vo_s8_02.text.includes('do not change your DNA or create animal hybrids'));
 
+// 10. Superpower Booth config & privacy checks (zero regression)
+const boothConfig = JSON.parse(fs.readFileSync(path.join(SRC, 'data/superpower-config.json'), 'utf8'));
+assert.equal(boothConfig.aiBackendUrl, '', 'AI backend URL must be empty by default for offline safety');
+for (const animalId of ['eagle', 'cheetah', 'dolphin', 'gecko', 'bat']) {
+  const ac = boothConfig.animals[animalId];
+  assert.ok(ac?.superpower && ac?.wattsonLine && ac?.bitLine && ac?.scienceFact && ac?.aiPrompt, `Incomplete booth config for ${animalId}`);
+}
+for (const rel of ['superpower-booth.js', 'camera-controller.js', 'image-transformer.js', 'transformation-ui.js']) {
+  const txt = fs.readFileSync(path.join(SRC, 'js', rel), 'utf8');
+  assert.ok(!txt.includes('API_KEY') && !txt.includes('Bearer '), `Sensitive credential string in ${rel}`);
+}
+
 console.log('PHASE_E_CINEMATIC_QA_PASSED');

@@ -1,0 +1,263 @@
+/* Isolated styles for AI Animal Superpower Transformation Booth */
+
+.booth-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, #2b1761 0%, #0c1230 100%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 56px;
+  color: var(--text-white);
+}
+
+.booth-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.booth-title {
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--accent-yellow);
+  margin: 0;
+}
+
+.booth-privacy-pill {
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(46, 229, 157, 0.16);
+  border: 2px solid var(--accent-green);
+  color: var(--accent-green);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.booth-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  min-height: 0;
+}
+
+.booth-card {
+  width: 100%;
+  max-width: 1320px;
+  padding: 36px 44px;
+  border-radius: 28px;
+  background: rgba(12, 18, 48, 0.84);
+  border: 3px solid rgba(0, 212, 255, 0.65);
+  box-shadow: 0 0 48px rgba(0, 212, 255, 0.2);
+  text-align: center;
+}
+
+.booth-card h2 {
+  font-size: 44px;
+  color: var(--accent-yellow);
+  margin: 0 0 16px;
+}
+
+.booth-card p {
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--text-white);
+  margin: 0 0 22px;
+}
+
+.booth-actions {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.camera-stage {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 4px solid var(--electric-blue);
+  background: #070b1e;
+  flex-shrink: 0;
+}
+
+.camera-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.camera-silhouette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-countdown {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 18, 48, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 160px;
+  font-weight: 900;
+  color: var(--accent-yellow);
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+}
+
+.booth-side-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 720px;
+}
+
+.booth-animal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.booth-animal-btn {
+  padding: 18px 12px;
+  border-radius: 22px;
+  border: 3px solid rgba(0, 212, 255, 0.55);
+  background: rgba(18, 25, 64, 0.9);
+  color: var(--text-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.2s ease;
+}
+
+.booth-animal-btn:active {
+  transform: scale(0.95);
+}
+
+.booth-animal-btn.selected {
+  border-color: var(--accent-yellow);
+  background: rgba(255, 212, 38, 0.16);
+}
+
+.booth-animal-btn img {
+  width: 110px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.portrait-frame {
+  width: 760px;
+  height: 570px;
+  border-radius: 28px;
+  border: 4px solid var(--accent-yellow);
+  overflow: hidden;
+  background: #070b1e;
+  box-shadow: 0 0 42px rgba(255, 212, 38, 0.28);
+  flex-shrink: 0;
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mode-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(0, 212, 255, 0.18);
+  border: 2px solid var(--electric-blue);
+  color: var(--electric-blue);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.booth-reaction-box {
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: rgba(37, 20, 74, 0.85);
+  border: 2px solid rgba(255, 212, 38, 0.6);
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.booth-spinner {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 8px solid rgba(0, 212, 255, 0.25);
+  border-top-color: var(--accent-yellow);
+  margin: 0 auto 24px;
+  animation: booth-spin 0.9s linear infinite;
+}
+
+@keyframes booth-spin {
+  to { transform: rotate(360deg); }
+}
+
+.reveal-holo-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.reveal-dna-ring {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 6px dashed var(--electric-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: booth-spin 4s linear infinite;
+}
+
+.reveal-animal-holo {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  animation: prop-float-zoom 1.4s ease-in-out infinite;
+}
+
+.booth-char-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.booth-mini-char {
+  width: 100px;
+  height: 120px;
+  flex-shrink: 0;
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  .portrait-frame, .portrait-frame * { visibility: visible !important; }
+  .portrait-frame {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

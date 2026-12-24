@@ -1,0 +1,53 @@
+{
+  "aiBackendUrl": "",
+  "aiTimeoutMs": 12000,
+  "portraitWidth": 960,
+  "portraitHeight": 720,
+  "animals": {
+    "eagle": {
+      "superpower": "Eagle Vision & Sky Flight",
+      "themeColor": "#00d4ff",
+      "accentColor": "#ffd426",
+      "wattsonLine": "Excellent! Your Eagle Vision is activated!",
+      "bitLine": "Look at those wings! You are ready to explore!",
+      "scienceFact": "Eagles have specialised eyes with densely packed light-sensing cells that help them detect details over long distances.",
+      "aiPrompt": "Friendly 3D cartoon superhero portrait of this child preserving their exact recognisable face, wearing an electric-blue and gold superhero suit with majestic eagle-inspired wings, soaring through a bright sky with subtle golden vision-ring effects, family-friendly."
+    },
+    "cheetah": {
+      "superpower": "Cheetah Turbo Speed",
+      "themeColor": "#ffd426",
+      "accentColor": "#ff7a1a",
+      "wattsonLine": "Magnificent! Look at that aerodynamic speed!",
+      "bitLine": "Zero speeding tickets in the lab, please.",
+      "scienceFact": "Cheetahs evolved flexible spines, fast-twitch muscles, and grip-ready claws to accelerate rapidly.",
+      "aiPrompt": "Friendly 3D cartoon superhero portrait of this child preserving their exact recognisable face, wearing a sleek yellow-and-orange cheetah-inspired speed suit with glowing motion trails on a dynamic sunlit savanna track, family-friendly."
+    },
+    "dolphin": {
+      "superpower": "Dolphin Sonar Sense",
+      "themeColor": "#38bdf8",
+      "accentColor": "#00d4ff",
+      "wattsonLine": "Splendid! Biological sonar online!",
+      "bitLine": "Sonar waves calibrated. No splash damage detected.",
+      "scienceFact": "Dolphins send high-frequency clicks and read returning echoes to navigate and locate objects underwater.",
+      "aiPrompt": "Friendly 3D cartoon superhero portrait of this child preserving their exact recognisable face, wearing an aqua-blue dolphin-inspired explorer suit inside a bright, clear underwater ocean scene with glowing sonar ripples and bubbles, family-friendly."
+    },
+    "gecko": {
+      "superpower": "Gecko Wall-Grip",
+      "themeColor": "#2ee59d",
+      "accentColor": "#ffd426",
+      "wattsonLine": "Incredible! Zero sticky tape required!",
+      "bitLine": "Molecular toe-grip simulation complete. Impressive!",
+      "scienceFact": "Gecko toes have millions of microscopic hairs called setae that use gentle molecular attraction to cling to smooth surfaces.",
+      "aiPrompt": "Friendly 3D cartoon superhero portrait of this child preserving their exact recognisable face, wearing an emerald-green and purple gecko-inspired climbing suit with glowing grip gloves inside a colourful futuristic science lab, family-friendly."
+    },
+    "bat": {
+      "superpower": "Bat Night-Flight & Sonar",
+      "themeColor": "#a78bfa",
+      "accentColor": "#ff7a1a",
+      "wattsonLine": "Night-vision sound radar AND wings! Remarkable!",
+      "bitLine": "Echolocation active. Stylish cape-wings, human friend.",
+      "scienceFact": "Bats are the only mammals capable of true powered flight, combining elongated finger-bone wings with sharp echolocation.",
+      "aiPrompt": "Friendly 3D cartoon superhero portrait of this child preserving their exact recognisable face, wearing a friendly purple-and-orange superhero suit with stylised bat-inspired wings under a starry night sky with glowing sonar waves, family-friendly."
+    }
+  }
+}

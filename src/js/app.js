@@ -14,6 +14,7 @@ import { initInactivityMonitor, setInactivityPaused } from './inactivity.js';
 import { initVideoController, playSceneVideo, stopVideo } from './video.js';
 import { renderQuestionOverlay, renderSpecimenDetail, renderSpecimenRing } from './overlays.js';
 import { cancelTimeline, delay, isTimelineActive, startTimelineRun } from './timeline.js';
+import { openSuperpowerBooth } from './superpower-booth.js';
 
 const STAGE_WIDTH = 1920;
 const STAGE_HEIGHT = 1080;
@@ -391,6 +392,26 @@ async function renderCurrentScene() {
 
     showRing(true);
     setActions([
+      {
+        label: '🦸 UNLOCK YOUR ANIMAL SUPERPOWER',
+        variant: 'primary',
+        onClick: () => {
+          openSuperpowerBooth({
+            animals: scene.animals,
+            onPauseExisting: () => {
+              clearGalleryTimer();
+              setInactivityPaused(true);
+              stopVoice();
+            },
+            onResumeExisting: () => {
+              if (isTimelineActive(runId)) {
+                setInactivityPaused(false);
+                scheduleGalleryAutoAdvance();
+              }
+            },
+          });
+        },
+      },
       { label: 'NEXT ⏭', variant: 'secondary', onClick: () => goToScene(state.sceneIndex + 1) },
     ]);
     return;
