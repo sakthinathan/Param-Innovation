@@ -31,7 +31,7 @@
 | Time | Speaker | Dialogue & Caption Text | Action / Expression |
 |---|---|---|---|
 | 0:00–0:07 | **B.I.T.** | "Professor, please remember that real genetics does not work like a kitchen blender." | `skeptical_stare`. Warning yellow light blinks on console. |
-| 0:07–0:14 | **WATTSON** | "Nonsense, B.I.T.! One drop of human code, one dash of eagle code... activating the Super-Synthesizer in 3, 2, 1!" | `goggles_experiment`. Slams big orange button. |
+| 0:07–0:14 | **WATTSON** | "Watch closely, B.I.T.! One drop of human code, one dash of eagle code... activating the Super-Synthesizer in 3, 2, 1!" | `goggles_experiment`. Slams big orange button. |
 | 0:14–0:23 | *(SFX + Comedy)* | *(Machine whirs wildly, shakes, then—POP! A harmless explosion of colourful confetti, soap bubbles, and a tiny paper airplane floats out onto Wattson's head.)* | `confetti_shock` on Wattson; `facepalm_bot` on B.I.T. |
 | 0:23–0:30 | **B.I.T.** | "Professor, your confidence is impressive. Your experiment is not." | `skeptical_stare` -> `address_visitor`. |
 

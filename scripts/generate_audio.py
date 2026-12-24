@@ -30,7 +30,7 @@ VO_LINES = [
     ("vo_s2_03", "WATTSON", "Inside every living cell is DNA, nature's tiny instruction manual! It guides how a creature grows, looks, and functions."),
     ("vo_s2_04", "WATTSON", "So today I ask: what if we borrow a bird's DNA to fly? Science doesn't say impossible. It says, let's investigate!"),
     ("vo_s3_01", "B.I.T.", "Professor, please remember that real genetics does not work like a kitchen blender."),
-    ("vo_s3_02", "WATTSON", "Nonsense, B.I.T.! One drop of human code, one dash of eagle code! Activating the Super Synthesizer in 3, 2, 1!"),
+    ("vo_s3_02", "WATTSON", "Watch closely, B.I.T.! One drop of human code, one dash of eagle code! Activating the Super Synthesizer in 3, 2, 1!"),
     ("vo_s3_03", "B.I.T.", "Professor, your confidence is impressive. Your experiment is not."),
     ("vo_s4_prompt", "B.I.T.", "Before we check the real science, what do you think? Can human and bird DNA create a flying human?"),
     ("vo_s4_wrong", "B.I.T.", "Fun comic-book idea, but not in real life! Simply combining DNA does not magically sprout wings or feathers. Let's see why!"),
