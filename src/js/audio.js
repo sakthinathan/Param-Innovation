@@ -1,17 +1,57 @@
 /**
- * Offline local audio manager for VO sequences, BGM loops, and SFX.
- * Uses reusable <audio> elements unlocked on first user gesture for reliable playback.
+ * Offline local audio manager using a single unlocked Web Audio API AudioContext.
+ * Decodes local .m4a assets into AudioBuffers so VO, BGM, and SFX play reliably
+ * across async scene transitions without browser autoplay-policy blocks.
  */
 
 let manifest = null;
-const voiceEl = new Audio();
-const bgmEl = new Audio();
-const sfxEl = new Audio();
-bgmEl.loop = true;
+let audioCtx = null;
+let voiceGain = null;
+let bgmGain = null;
+let sfxGain = null;
 
+let currentVoiceSource = null;
+let currentBgmSource = null;
 let currentBgmKey = null;
 let sequenceCancelled = false;
 let isMuted = false;
+
+const bufferCache = new Map();
+
+function ensureAudioContext() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    audioCtx = new Ctx();
+    voiceGain = audioCtx.createGain();
+    bgmGain = audioCtx.createGain();
+    sfxGain = audioCtx.createGain();
+
+    voiceGain.gain.value = isMuted ? 0 : 1.0;
+    bgmGain.gain.value = isMuted ? 0 : 0.25;
+    sfxGain.gain.value = isMuted ? 0 : 0.7;
+
+    voiceGain.connect(audioCtx.destination);
+    bgmGain.connect(audioCtx.destination);
+    sfxGain.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
+
+async function loadAudioBuffer(src) {
+  if (bufferCache.has(src)) return bufferCache.get(src);
+  const ctx = ensureAudioContext();
+  if (!ctx) return null;
+  const res = await fetch(src);
+  if (!res.ok) throw new Error(`Audio fetch failed: ${src}`);
+  const arr = await res.arrayBuffer();
+  const decoded = await ctx.decodeAudioData(arr);
+  bufferCache.set(src, decoded);
+  return decoded;
+}
 
 export async function loadAudioManifest() {
   try {
@@ -26,77 +66,103 @@ export async function loadAudioManifest() {
 }
 
 /**
- * Must be called synchronously inside the first tap/click handler
- * to unlock HTMLAudioElement playback for subsequent async scenes.
+ * Must be called synchronously inside the first tap/click handler.
  */
 export function unlockAudio() {
+  const ctx = ensureAudioContext();
+  if (!ctx) return;
   try {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (Ctx) {
-      const ctx = new Ctx();
-      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      g.gain.value = 0.0001;
-      osc.connect(g);
-      g.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.02);
-    }
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    g.gain.value = 0.0001;
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.02);
   } catch {
-    // Ignore if WebAudio unavailable
-  }
-
-  for (const el of [voiceEl, bgmEl, sfxEl]) {
-    if (!el.src) {
-      el.muted = true;
-      el.play().then(() => el.pause()).catch(() => {});
-      el.muted = isMuted;
-    }
+    // Ignore
   }
 }
 
 export function setMuted(muted) {
   isMuted = Boolean(muted);
-  voiceEl.muted = isMuted;
-  bgmEl.muted = isMuted;
-  sfxEl.muted = isMuted;
+  if (voiceGain) voiceGain.gain.value = isMuted ? 0 : 1.0;
+  if (bgmGain) bgmGain.gain.value = isMuted ? 0 : 0.25;
+  if (sfxGain) sfxGain.gain.value = isMuted ? 0 : 0.7;
 }
 
 export function stopVoice() {
   sequenceCancelled = true;
-  voiceEl.pause();
-  voiceEl.removeAttribute('src');
-  voiceEl.load();
+  if (currentVoiceSource) {
+    try {
+      currentVoiceSource.onended = null;
+      currentVoiceSource.stop();
+      currentVoiceSource.disconnect();
+    } catch {
+      // Ignore already stopped
+    }
+    currentVoiceSource = null;
+  }
 }
 
 export function stopAllAudio() {
   stopVoice();
-  bgmEl.pause();
-  bgmEl.removeAttribute('src');
-  bgmEl.load();
+  if (currentBgmSource) {
+    try {
+      currentBgmSource.stop();
+      currentBgmSource.disconnect();
+    } catch {
+      // Ignore
+    }
+    currentBgmSource = null;
+  }
   currentBgmKey = null;
 }
 
-export function playBgm(key) {
-  if (!manifest?.bgm?.[key] || currentBgmKey === key) return;
+export async function playBgm(key) {
+  const src = manifest?.bgm?.[key];
+  if (!src || currentBgmKey === key) return;
   currentBgmKey = key;
-  bgmEl.pause();
-  bgmEl.src = manifest.bgm[key];
-  bgmEl.volume = 0.25;
-  bgmEl.muted = isMuted;
-  bgmEl.load();
-  bgmEl.play().catch(() => {});
+
+  if (currentBgmSource) {
+    try {
+      currentBgmSource.stop();
+      currentBgmSource.disconnect();
+    } catch {
+      // Ignore
+    }
+    currentBgmSource = null;
+  }
+
+  try {
+    const buf = await loadAudioBuffer(src);
+    if (!buf || currentBgmKey !== key) return;
+    const ctx = ensureAudioContext();
+    const source = ctx.createBufferSource();
+    source.buffer = buf;
+    source.loop = true;
+    source.connect(bgmGain);
+    source.start(0);
+    currentBgmSource = source;
+  } catch {
+    // Non-fatal if BGM decode fails before gesture
+  }
 }
 
-export function playSfx(key) {
-  if (isMuted || !manifest?.sfx?.[key]) return;
-  sfxEl.pause();
-  sfxEl.src = manifest.sfx[key];
-  sfxEl.volume = 0.7;
-  sfxEl.muted = isMuted;
-  sfxEl.load();
-  sfxEl.play().catch(() => {});
+export async function playSfx(key) {
+  const src = manifest?.sfx?.[key];
+  if (isMuted || !src) return;
+  try {
+    const buf = await loadAudioBuffer(src);
+    if (!buf) return;
+    const ctx = ensureAudioContext();
+    const source = ctx.createBufferSource();
+    source.buffer = buf;
+    source.connect(sfxGain);
+    source.start(0);
+  } catch {
+    // Non-fatal
+  }
 }
 
 export function playUiTone(type = 'tap') {
@@ -115,7 +181,7 @@ export async function playVoiceSequence(steps, onCaption, onComplete) {
   stopVoice();
   sequenceCancelled = false;
 
-  bgmEl.volume = 0.12;
+  if (bgmGain && !isMuted) bgmGain.gain.value = 0.12;
 
   for (const step of steps) {
     if (sequenceCancelled) return;
@@ -128,35 +194,38 @@ export async function playVoiceSequence(steps, onCaption, onComplete) {
   }
 
   if (!sequenceCancelled) {
-    bgmEl.volume = 0.25;
+    if (bgmGain && !isMuted) bgmGain.gain.value = 0.25;
     onComplete?.();
   }
 }
 
 function playSingleClip(src, fallbackMs = 3000) {
-  return new Promise((resolve) => {
+  return new Promise(async (resolve) => {
     if (sequenceCancelled) return resolve();
 
     let settled = false;
+    let safetyTimer = null;
     const finish = () => {
       if (settled) return;
       settled = true;
-      clearTimeout(safetyTimer);
-      voiceEl.removeEventListener('ended', finish);
-      voiceEl.removeEventListener('error', finish);
+      if (safetyTimer) clearTimeout(safetyTimer);
       resolve();
     };
 
-    const safetyTimer = setTimeout(finish, fallbackMs + 600);
-    voiceEl.addEventListener('ended', finish, { once: true });
-    voiceEl.addEventListener('error', finish, { once: true });
+    safetyTimer = setTimeout(finish, fallbackMs + 800);
 
-    voiceEl.muted = isMuted;
-    voiceEl.volume = 1.0;
-    voiceEl.src = src;
-    voiceEl.load();
-    voiceEl.play().catch(() => {
-      // Safety timer will still advance captions cleanly if play() is blocked
-    });
+    try {
+      const buf = await loadAudioBuffer(src);
+      if (!buf || sequenceCancelled) return finish();
+      const ctx = ensureAudioContext();
+      const source = ctx.createBufferSource();
+      source.buffer = buf;
+      source.connect(voiceGain);
+      source.onended = finish;
+      currentVoiceSource = source;
+      source.start(0);
+    } catch {
+      // Safety timer will resolve at fallbackMs + 800
+    }
   });
 }
