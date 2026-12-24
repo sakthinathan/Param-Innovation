@@ -9,12 +9,16 @@ import {
   stopAllAudio,
   stopVoice,
 } from './audio.js';
-import { initInactivityMonitor, setInactivityPaused, touchActivity } from './inactivity.js';
+import { initInactivityMonitor, setInactivityPaused } from './inactivity.js';
+import { initVideoController, playSceneVideo, stopVideo } from './video.js';
+import { renderQuestionOverlay, renderSpecimenDetail, renderSpecimenRing } from './overlays.js';
+import { cancelTimeline, delay, isTimelineActive, startTimelineRun } from './timeline.js';
 
 const STAGE_WIDTH = 1920;
 const STAGE_HEIGHT = 1080;
 
 let contentData = null;
+let galleryIdleTimer = null;
 const svgCache = new Map();
 
 const el = (id) => document.getElementById(id);
@@ -75,11 +79,21 @@ function showConfettiBurst(count = 36) {
   setTimeout(() => layer.remove(), 3200);
 }
 
+function clearGalleryTimer() {
+  if (galleryIdleTimer) {
+    clearTimeout(galleryIdleTimer);
+    galleryIdleTimer = null;
+  }
+}
+
 function goToScene(index) {
   const state = getState();
   if (!contentData || index < 0 || index >= contentData.scenes.length) return;
 
+  cancelTimeline();
+  clearGalleryTimer();
   stopVoice();
+  stopVideo();
   state.sceneIndex = index;
   state.selectedAnimalId = null;
 
@@ -87,7 +101,10 @@ function goToScene(index) {
 }
 
 function resetToAttract(fullReset = true) {
+  cancelTimeline();
+  clearGalleryTimer();
   stopAllAudio();
+  stopVideo();
   if (fullReset) {
     resetFullVisitorSession();
   } else {
@@ -105,11 +122,9 @@ function updateChrome(scene) {
   el('scene-root')?.classList.toggle('attract-full', isAttract);
 
   const stage = el('stage');
-  if (stage && scene.env) {
-    stage.style.backgroundImage = `url("${scene.env}")`;
-    stage.style.backgroundSize = 'cover';
-  } else if (stage) {
-    stage.style.backgroundImage = `url("assets/env/env_lab_bg_main.svg")`;
+  if (stage) {
+    const envUrl = scene.env || 'assets/env/env_lab_bg_main.svg';
+    stage.style.backgroundImage = `url("${envUrl}")`;
     stage.style.backgroundSize = 'cover';
   }
 
@@ -142,12 +157,12 @@ function setActions(buttons) {
   const actionBar = el('action-bar');
   if (!actionBar) return;
   actionBar.innerHTML = '';
-  buttons.forEach(({ label, variant = 'primary', disabled = false, onClick }) => {
+  actionBar.classList.toggle('hidden', buttons.length === 0);
+  buttons.forEach(({ label, variant = 'primary', onClick }) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = variant === 'secondary' ? 'btn-secondary' : 'btn-primary';
     btn.textContent = label;
-    btn.disabled = disabled;
     btn.addEventListener('click', () => {
       if (!canAcceptTap()) return;
       playUiTone('tap');
@@ -157,31 +172,36 @@ function setActions(buttons) {
   });
 }
 
-async function mountCharacterStage(wattsonSvg, bitSvg, propPath) {
+function buildCinematicStage(wattsonSvg, bitSvg, centerHtml = '') {
   return `
-    <div style="position: relative; width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: space-between; padding: 16px 48px;">
-      <div id="wattson-slot" style="width: 340px; height: 490px;">${wattsonSvg}</div>
-      <div id="prop-slot" style="width: 520px; height: 420px; display: flex; align-items: center; justify-content: center;">
-        ${propPath ? `<img src="${propPath}" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;" />` : ''}
-      </div>
-      <div id="bit-slot" style="width: 260px; height: 280px; align-self: center;">${bitSvg}</div>
+    <div class="cinematic-stage scene-enter">
+      <div id="wattson-slot" class="char-slot-left">${wattsonSvg}</div>
+      <div id="center-stage" class="center-stage-area">${centerHtml}</div>
+      <div id="bit-slot" class="char-slot-right">${bitSvg}</div>
     </div>
   `;
 }
 
-async function playSceneBeats(beats, onDone) {
-  if (!beats?.length) return onDone?.();
-  const steps = beats.map((b) => ({
-    voId: b.voId,
-    onStart: () => {
-      applyCharacterStates(b.wattson, b.bit);
-      if (b.sfx) {
-        playSfx(b.sfx);
-        if (b.sfx === 'sfx_confetti') showConfettiBurst(32);
-      }
-    },
-  }));
-  await playVoiceSequence(steps, setCaption, onDone);
+function playSceneBeats(beats, runId) {
+  return new Promise((resolve) => {
+    if (!beats?.length) return resolve();
+    const steps = beats.map((b) => ({
+      voId: b.voId,
+      onStart: () => {
+        if (!isTimelineActive(runId)) return;
+        applyCharacterStates(b.wattson, b.bit);
+        const propImg = document.getElementById('stage-prop-img');
+        if (propImg) {
+          propImg.className = b.propAnim || '';
+        }
+        if (b.sfx) {
+          playSfx(b.sfx);
+          if (b.sfx === 'sfx_confetti') showConfettiBurst(36);
+        }
+      },
+    }));
+    playVoiceSequence(steps, setCaption, () => resolve());
+  });
 }
 
 async function renderCurrentScene() {
@@ -190,17 +210,21 @@ async function renderCurrentScene() {
   const root = el('scene-root');
   if (!root || !scene) return;
 
+  const runId = startTimelineRun();
   updateChrome(scene);
+  setActions([]);
   if (scene.bgm) playBgm(scene.bgm);
 
   const [wattsonSvg, bitSvg] = await Promise.all([
     fetchSvgText('assets/characters/char_wattson.svg'),
     fetchSvgText('assets/characters/char_bit.svg'),
   ]);
+  if (!isTimelineActive(runId)) return;
 
   if (scene.type === 'attract') {
     setInactivityPaused(true);
     setCaption('', '');
+    playSceneVideo(scene.video, { loop: true });
     root.innerHTML = `
       <div class="attract-screen" id="attract-tap-area">
         <div>
@@ -234,232 +258,130 @@ async function renderCurrentScene() {
 
   if (scene.type === 'story') {
     setInactivityPaused(true);
-    const stageHtml = await mountCharacterStage(wattsonSvg, bitSvg, scene.prop);
-    root.innerHTML = `
-      <div class="placeholder-stage-card" style="background: rgba(12, 18, 48, 0.55); padding: 28px 36px;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="scene-badge">Scene ${scene.step} of 10 • Animated Story</span>
-          <h2 class="scene-heading" style="margin: 0; font-size: 38px;">${scene.heading}</h2>
-        </div>
-        ${stageHtml}
-      </div>
-    `;
-    setActions([
-      {
-        label: 'CONTINUE →',
-        variant: 'primary',
-        onClick: () => goToScene(state.sceneIndex + 1),
-      },
+    const propHtml = scene.prop
+      ? `<img id="stage-prop-img" src="${scene.prop}" alt="" style="max-width: 560px; max-height: 440px; object-fit: contain;" />`
+      : '';
+    root.innerHTML = buildCinematicStage(wattsonSvg, bitSvg, propHtml);
+
+    await Promise.all([
+      playSceneVideo(scene.video, { durationMs: 2500 }),
+      playSceneBeats(scene.beats, runId),
     ]);
-    playSceneBeats(scene.beats, () => {
-      setInactivityPaused(false);
-    });
+    if (!isTimelineActive(runId)) return;
+
+    const ok = await delay(500, runId);
+    if (ok) goToScene(state.sceneIndex + 1);
     return;
   }
-
-  setInactivityPaused(false);
 
   if (scene.type === 'quiz') {
-    await renderQuizScene(scene, root, bitSvg);
-  } else if (scene.type === 'gallery') {
-    await renderGalleryScene(scene, root);
-  } else if (scene.type === 'info') {
-    const stageHtml = await mountCharacterStage(wattsonSvg, bitSvg, scene.prop);
-    root.innerHTML = `
-      <div class="placeholder-stage-card" style="background: rgba(12, 18, 48, 0.65); padding: 28px 36px;">
-        <span class="scene-badge">Scene ${scene.step} of 10 • Discovery</span>
-        <h2 class="scene-heading" style="margin: 8px 0;">${scene.heading}</h2>
-        <p class="scene-body" style="margin: 0; font-size: 28px;">${scene.body}</p>
-        ${stageHtml}
-      </div>
-    `;
-    setActions([{ label: 'CONTINUE →', onClick: () => goToScene(state.sceneIndex + 1) }]);
-    playSceneBeats(scene.beats);
-  } else if (scene.type === 'final') {
-    playUiTone('celebrate');
-    showConfettiBurst(48);
-    const stageHtml = await mountCharacterStage(wattsonSvg, bitSvg, null);
-    root.innerHTML = `
-      <div class="placeholder-stage-card" style="text-align: center; background: rgba(12, 18, 48, 0.65); padding: 28px 36px;">
-        <span class="scene-badge" style="align-self: center;">Scene 10 of 10 • Complete</span>
-        <h2 class="scene-heading" style="font-size: 48px; margin: 12px 0;">${scene.banner}</h2>
-        ${stageHtml}
-      </div>
-    `;
-    setActions([{ label: scene.cta, onClick: () => resetToAttract(false) }]);
-    playSceneBeats(scene.beats);
-  }
-}
+    setInactivityPaused(false);
+    playSceneVideo(scene.video, { loop: true });
+    root.innerHTML = buildCinematicStage(wattsonSvg, bitSvg, '<div id="holo-mount" style="width: 100%; display: flex; justify-content: center;"></div>');
+    applyCharacterStates('idle_confident', 'address_visitor');
 
-async function renderQuizScene(scene, root, bitSvg, skipPrompt = false) {
-  const state = getState();
-  const answeredId = state.quizAnswers[scene.id];
-  const answeredOpt = scene.options.find((o) => o.id === answeredId);
+    const mount = el('holo-mount');
+    const handleAnswer = async (opt) => {
+      state.quizAnswers[scene.id] = opt.id;
+      setInactivityPaused(true);
+      renderQuestionOverlay(mount, scene, opt.id, () => {});
+      const voId = opt.correct ? scene.voCorrect : scene.voWrong;
+      applyCharacterStates(opt.correct ? 'celebrate_wave' : 'thoughtful_teach', opt.correct ? 'happy_sparkle' : 'skeptical_stare');
 
-  root.innerHTML = `
-    <div class="placeholder-stage-card">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <span class="scene-badge">Scene ${scene.step} of 10 • Interactive Question</span>
-        <div id="bit-slot" style="width: 110px; height: 110px;">${bitSvg}</div>
-      </div>
-      <h2 class="scene-heading">${scene.question}</h2>
-      <div class="quiz-options" id="quiz-options">
-        ${scene.options
-      .map((opt) => {
-        let cls = '';
-        let badge = '';
-        if (answeredId) {
-          if (opt.correct) {
-            cls = 'correct';
-            badge = '✓';
-          } else if (opt.id === answeredId) {
-            cls = 'incorrect';
-            badge = 'ℹ';
-          }
-        }
-        return `
-              <button class="quiz-option-btn ${cls}" data-opt-id="${opt.id}" type="button" ${answeredId ? 'disabled' : ''}>
-                <span>${opt.text}</span>
-                <span>${badge}</span>
-              </button>
-            `;
-      })
-      .join('')}
-      </div>
-      ${answeredOpt
-      ? `<div class="feedback-banner ${answeredOpt.correct ? 'correct' : 'nudge'}">
-              ${answeredOpt.correct
-        ? '✓ Great thinking! '
-        : 'ℹ Good guess! '
-      }${scene.id === 'quiz_dna'
-        ? answeredOpt.correct
-          ? 'Real genetics does not work like mixing ingredients.'
-          : 'Simply combining DNA cannot magically create wings or feathers.'
-        : answeredOpt.correct
-          ? 'Scientific breakthroughs require safety testing, evidence, and ethical responsibility.'
-          : 'Responsible science always checks safety, research evidence, unintended consequences, and ethics first.'
-      }
-            </div>`
-      : ''
+      await new Promise((resolve) => {
+        playVoiceSequence([{ voId }], setCaption, resolve);
+      });
+      if (!isTimelineActive(runId)) return;
+
+      const ok = await delay(600, runId);
+      if (ok) goToScene(state.sceneIndex + 1);
+    };
+
+    renderQuestionOverlay(mount, scene, null, handleAnswer);
+    if (scene.voPrompt) {
+      playVoiceSequence([{ voId: scene.voPrompt }], setCaption);
     }
-    </div>
-  `;
-
-  if (!answeredId && !skipPrompt && scene.voPrompt) {
-    playVoiceSequence([{ voId: scene.voPrompt, onStart: () => applyCharacterStates(null, 'address_visitor') }], setCaption);
-  } else if (answeredOpt) {
-    const voId = answeredOpt.correct ? scene.voCorrect : scene.voWrong;
-    playVoiceSequence([{ voId, onStart: () => applyCharacterStates(null, answeredOpt.correct ? 'happy_sparkle' : 'skeptical_stare') }], setCaption);
-  }
-
-  root.querySelectorAll('.quiz-option-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (!canAcceptTap()) return;
-      const optId = btn.dataset.optId;
-      const opt = scene.options.find((o) => o.id === optId);
-      state.quizAnswers[scene.id] = optId;
-      playUiTone(opt?.correct ? 'correct' : 'nudge');
-      touchActivity();
-      renderQuizScene(scene, root, bitSvg, true);
-    });
-  });
-
-  setActions([
-    {
-      label: state.sceneIndex === 8 ? 'SEE FINAL MESSAGE →' : 'CONTINUE →',
-      disabled: !answeredId,
-      onClick: () => goToScene(state.sceneIndex + 1),
-    },
-  ]);
-}
-
-async function renderGalleryScene(scene, root, skipIntro = false) {
-  const state = getState();
-  const selected = scene.animals.find((a) => a.id === state.selectedAnimalId);
-
-  if (selected) {
-    root.innerHTML = `
-      <div class="placeholder-stage-card">
-        <span class="scene-badge">Animal Superpower • ${selected.name}</span>
-        <div class="character-placeholder-row" style="gap: 48px;">
-          <div class="char-box" style="max-width: 440px;">
-            <img src="${selected.img}" alt="${selected.name}" style="width: 240px; height: 200px; object-fit: contain;" />
-            <h3>${selected.name}</h3>
-            <p>${selected.power}</p>
-          </div>
-          <div style="flex: 1.5; text-align: left;">
-            <h2 class="scene-heading">${selected.power}</h2>
-            <p class="scene-body">${selected.explanation}</p>
-            <div class="reaction-card">
-              <strong>Professor WATTSON:</strong> "${selected.reaction}"
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-    setActions([
-      {
-        label: '← BACK TO GALLERY',
-        variant: 'secondary',
-        onClick: () => {
-          playUiTone('whoosh');
-          state.selectedAnimalId = null;
-          renderGalleryScene(scene, root, true);
-        },
-      },
-      {
-        label: 'CONTINUE →',
-        onClick: () => goToScene(state.sceneIndex + 1),
-      },
-    ]);
-    playVoiceSequence([{ voId: selected.voExplain }, { voId: selected.voReact }], setCaption);
     return;
   }
 
-  root.innerHTML = `
-    <div class="placeholder-stage-card">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <span class="scene-badge">Scene 6 of 10 • Animal Superpower Gallery</span>
-        <span class="scene-badge">Explored ${state.visitedAnimals.size} of ${scene.animals.length}</span>
-      </div>
-      <h2 class="scene-heading">${scene.heading}</h2>
-      <div class="animal-grid">
-        ${scene.animals
-      .map((a) => {
-        const visited = state.visitedAnimals.has(a.id);
-        return `
-              <button class="animal-card ${visited ? 'visited' : ''}" data-animal-id="${a.id}" type="button">
-                <img src="${a.img}" alt="${a.name}" style="width: 170px; height: 145px; object-fit: contain;" />
-                <span class="animal-name">${a.name}</span>
-                <span class="animal-power">${a.power}</span>
-                <span class="scene-badge" style="align-self: center; font-size: 18px;">
-                  ${visited ? 'EXPLORED ✓' : 'TAP TO EXPLORE'}
-                </span>
-              </button>
-            `;
-      })
-      .join('')}
-      </div>
-    </div>
-  `;
+  if (scene.type === 'gallery') {
+    setInactivityPaused(false);
+    playSceneVideo(scene.video, { loop: true });
+    root.innerHTML = buildCinematicStage(wattsonSvg, bitSvg, '<div id="holo-mount" style="width: 100%; display: flex; justify-content: center;"></div>');
+    applyCharacterStates('excited_explain', 'hover_idle');
 
-  if (!skipIntro && scene.voIntro) {
-    playVoiceSequence([{ voId: scene.voIntro }], setCaption);
+    const mount = el('holo-mount');
+
+    const scheduleGalleryAutoAdvance = () => {
+      clearGalleryTimer();
+      galleryIdleTimer = setTimeout(() => {
+        if (isTimelineActive(runId)) goToScene(state.sceneIndex + 1);
+      }, scene.galleryAutoAdvanceMs || 35000);
+    };
+
+    const showRing = (playIntro = false) => {
+      if (!isTimelineActive(runId)) return;
+      if (state.visitedAnimals.size >= scene.animals.length) {
+        delay(800, runId).then((ok) => {
+          if (ok) goToScene(state.sceneIndex + 1);
+        });
+        return;
+      }
+      applyCharacterStates('idle_confident', 'hover_idle');
+      renderSpecimenRing(mount, scene, state.visitedAnimals, selectAnimal);
+      scheduleGalleryAutoAdvance();
+      if (playIntro && scene.voIntro) {
+        playVoiceSequence([{ voId: scene.voIntro }], setCaption);
+      }
+    };
+
+    const selectAnimal = async (animal) => {
+      clearGalleryTimer();
+      setInactivityPaused(true);
+      state.visitedAnimals.add(animal.id);
+      applyCharacterStates('excited_explain', 'scan_beam');
+      renderSpecimenDetail(mount, animal);
+
+      await new Promise((resolve) => {
+        playVoiceSequence(
+          [
+            { voId: animal.voExplain, onStart: () => applyCharacterStates('thoughtful_teach', 'scan_beam') },
+            { voId: animal.voReact, onStart: () => applyCharacterStates('celebrate_wave', 'happy_sparkle') },
+          ],
+          setCaption,
+          resolve
+        );
+      });
+      if (!isTimelineActive(runId)) return;
+
+      setInactivityPaused(false);
+      const ok = await delay(600, runId);
+      if (ok) showRing(false);
+    };
+
+    showRing(true);
+    return;
   }
 
-  root.querySelectorAll('.animal-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      if (!canAcceptTap()) return;
-      playUiTone('tap');
-      const id = card.dataset.animalId;
-      state.selectedAnimalId = id;
-      state.visitedAnimals.add(id);
-      touchActivity();
-      renderGalleryScene(scene, root, true);
-    });
-  });
+  if (scene.type === 'final') {
+    setInactivityPaused(true);
+    playUiTone('celebrate');
+    showConfettiBurst(52);
+    playSceneVideo(scene.video, { loop: true });
+    const bannerHtml = `
+      <div class="holo-overlay holo-glass" style="text-align: center;">
+        <h2 class="scene-heading" style="font-size: 46px; margin: 0;">${scene.banner}</h2>
+      </div>
+    `;
+    root.innerHTML = buildCinematicStage(wattsonSvg, bitSvg, bannerHtml);
+    setActions([{ label: scene.cta, onClick: () => resetToAttract(false) }]);
 
-  setActions([{ label: 'CONTINUE →', onClick: () => goToScene(state.sceneIndex + 1) }]);
+    await playSceneBeats(scene.beats, runId);
+    if (!isTimelineActive(runId)) return;
+
+    const ok = await delay(20000, runId);
+    if (ok) resetToAttract(true);
+  }
 }
 
 function wireUtilityControls() {
@@ -511,6 +433,7 @@ async function bootstrap() {
   window.addEventListener('error', () => showError('Unexpected error detected. Tap Restart to recover.'));
   window.addEventListener('unhandledrejection', () => showError('Data loading issue detected. Tap Restart to recover.'));
 
+  initVideoController();
   wireUtilityControls();
   initInactivityMonitor(() => resetToAttract(true));
 

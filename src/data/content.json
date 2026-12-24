@@ -7,6 +7,7 @@
       "step": 1,
       "type": "attract",
       "bgm": "bgm_attract",
+      "video": "assets/video/vid_s1_attract.mp4",
       "title": "DNA LAB – THE SUPERHUMAN EXPERIMENT",
       "tagline": "WHAT IF WE COULD BORROW NATURE'S SUPERPOWERS?",
       "cta": "TAP TO START"
@@ -16,6 +17,7 @@
       "step": 2,
       "type": "story",
       "bgm": "bgm_lab",
+      "video": "assets/video/vid_s2_intro.mp4",
       "heading": "Welcome to the DNA Lab!",
       "env": "assets/env/env_lab_bg_main.svg",
       "prop": "assets/props/prop_holo_dna.svg",
@@ -31,12 +33,13 @@
       "step": 3,
       "type": "story",
       "bgm": "bgm_lab",
+      "video": "assets/video/vid_s3_experiment.mp4",
       "heading": "The Human & Bird DNA Experiment",
       "env": "assets/env/env_lab_bg_main.svg",
       "prop": "assets/props/prop_super_synthesizer.svg",
       "beats": [
         { "voId": "vo_s3_01", "wattson": "goggles_experiment", "bit": "skeptical_stare" },
-        { "voId": "vo_s3_02", "wattson": "goggles_experiment", "bit": "hover_idle", "sfx": "sfx_confetti" },
+        { "voId": "vo_s3_02", "wattson": "goggles_experiment", "bit": "hover_idle", "sfx": "sfx_confetti", "propAnim": "machine-shaking lab-lights-flash" },
         { "voId": "vo_s3_03", "wattson": "confetti_shock", "bit": "facepalm_bot" }
       ]
     },
@@ -45,10 +48,15 @@
       "step": 4,
       "type": "quiz",
       "bgm": "bgm_lab",
+      "video": "assets/video/vid_s4_question.mp4",
+      "overlayStyle": "lab-glass",
+      "env": "assets/env/env_lab_bg_main.svg",
       "question": "Can human and bird DNA create a flying human?",
       "voPrompt": "vo_s4_prompt",
       "voCorrect": "vo_s4_right",
       "voWrong": "vo_s4_wrong",
+      "feedbackTextCorrect": "Spot on! Real genetics does not work like mixing ingredients.",
+      "feedbackTextWrong": "Simply combining DNA cannot magically sprout wings or feathers.",
       "options": [
         { "id": "wings", "text": "Humans automatically grow wings.", "correct": false },
         { "id": "feathers", "text": "Humans automatically grow feathers.", "correct": false },
@@ -60,6 +68,7 @@
       "step": 5,
       "type": "story",
       "bgm": "bgm_lab",
+      "video": "assets/video/vid_s5_explanation.mp4",
       "heading": "How DNA Really Works",
       "env": "assets/env/env_lab_bg_main.svg",
       "prop": "assets/props/prop_multi_gene.svg",
@@ -74,8 +83,11 @@
       "step": 6,
       "type": "gallery",
       "bgm": "bgm_lab",
+      "video": "assets/video/vid_s6_transform.mp4",
+      "env": "assets/env/env_lab_bg_main.svg",
       "heading": "Nature's Specialised Superpowers",
       "voIntro": "vo_s6_intro",
+      "galleryAutoAdvanceMs": 35000,
       "animals": [
         {
           "id": "eagle",
@@ -132,12 +144,12 @@
     {
       "id": "intelligence",
       "step": 7,
-      "type": "info",
+      "type": "story",
       "bgm": "bgm_lab",
+      "video": "assets/video/vid_s7_intelligence.mp4",
       "env": "assets/env/env_lab_bg_main.svg",
       "prop": "assets/props/prop_holo_dna.svg",
       "heading": "Human Intelligence & Collaboration",
-      "body": "Human intelligence, curiosity and collaboration allow us to understand nature, develop technologies and improve lives.",
       "beats": [
         { "voId": "vo_s7_01", "wattson": "excited_explain", "bit": "hover_idle" },
         { "voId": "vo_s7_02", "wattson": "thoughtful_teach", "bit": "happy_sparkle" }
@@ -146,12 +158,12 @@
     {
       "id": "vaccine",
       "step": 8,
-      "type": "info",
+      "type": "story",
       "bgm": "bgm_lab",
+      "video": "assets/video/vid_s8_vaccine.mp4",
       "env": "assets/env/env_lab_bg_medical.svg",
       "prop": "assets/props/prop_vaccine_blueprint.svg",
       "heading": "Genetic Research & Vaccines",
-      "body": "Some vaccines use a harmless genetic instruction—like a practice blueprint—to train our immune system. Vaccines do NOT change your DNA or create hybrids.",
       "beats": [
         { "voId": "vo_s8_01", "wattson": "thoughtful_teach", "bit": "hover_idle" },
         { "voId": "vo_s8_02", "wattson": "idle_confident", "bit": "address_visitor" }
@@ -162,10 +174,15 @@
       "step": 9,
       "type": "quiz",
       "bgm": "bgm_lab",
+      "video": "assets/video/vid_s9_ethics.mp4",
+      "overlayStyle": "ethics-warning",
+      "env": "assets/env/env_lab_bg_main.svg",
       "question": "Should scientists create anything they have the technology to create?",
       "voPrompt": "vo_s9_prompt",
       "voCorrect": "vo_s9_right",
       "voWrong": "vo_s9_wrong",
+      "feedbackTextCorrect": "Scientific breakthroughs require safety testing, honest evidence, and ethical responsibility.",
+      "feedbackTextWrong": "Responsible science always checks safety, research evidence, unintended consequences, and ethics first.",
       "options": [
         { "id": "yes", "text": "Yes, if we can build it, we should.", "correct": false },
         { "id": "responsible", "text": "No — science must always consider safety, evidence, and ethics.", "correct": true },
@@ -177,6 +194,8 @@
       "step": 10,
       "type": "final",
       "bgm": "bgm_finale",
+      "video": "assets/video/vid_s10_final.mp4",
+      "env": "assets/env/env_lab_bg_main.svg",
       "banner": "THE GREATEST SUPERPOWER IS KNOWLEDGE. USE IT WISELY.",
       "beats": [
         { "voId": "vo_s10_01", "wattson": "celebrate_wave", "bit": "hover_idle" },

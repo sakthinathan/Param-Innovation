@@ -560,3 +560,241 @@ body {
   0% { transform: translateY(0) rotate(0deg); opacity: 1; }
   100% { transform: translateY(1120px) rotate(540deg); opacity: 0; }
 }
+
+/* Phase C: Video Layer & In-Scene Holographic Overlays */
+.scene-video {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.placeholder-video-badge {
+  position: absolute;
+  top: 108px;
+  right: 48px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 122, 26, 0.22);
+  border: 2px solid var(--accent-orange);
+  color: var(--accent-yellow);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  z-index: 25;
+}
+
+.cinematic-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 16px 36px;
+  z-index: 5;
+}
+
+.char-slot-left {
+  width: 310px;
+  height: 460px;
+  flex-shrink: 0;
+  z-index: 6;
+}
+
+.char-slot-right {
+  width: 240px;
+  height: 260px;
+  align-self: center;
+  flex-shrink: 0;
+  z-index: 6;
+}
+
+.center-stage-area {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  z-index: 7;
+}
+
+.holo-overlay {
+  width: 100%;
+  max-width: 1120px;
+  padding: 28px 34px;
+  border-radius: 28px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.holo-glass {
+  background: rgba(12, 18, 48, 0.62);
+  border: 3px solid rgba(0, 212, 255, 0.72);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.22);
+}
+
+.holo-warning {
+  background: rgba(37, 20, 74, 0.72);
+  border: 3px solid var(--accent-yellow);
+  box-shadow: 0 0 42px rgba(255, 212, 38, 0.25);
+}
+
+.holo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.holo-tag {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--electric-blue);
+  letter-spacing: 1px;
+}
+
+.holo-invite {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-yellow);
+}
+
+.holo-question {
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--text-white);
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+.holo-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.holo-option-card {
+  width: 100%;
+  min-height: 98px;
+  padding: 18px 28px;
+  border-radius: 20px;
+  border: 3px solid rgba(0, 212, 255, 0.55);
+  background: rgba(12, 18, 48, 0.78);
+  color: var(--text-white);
+  font-size: 28px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.holo-option-card:active {
+  transform: scale(0.98);
+}
+
+.holo-option-card.correct {
+  border-color: var(--accent-green);
+  background: rgba(46, 229, 157, 0.24);
+}
+
+.holo-option-card.incorrect {
+  border-color: var(--accent-orange);
+  background: rgba(255, 122, 26, 0.24);
+}
+
+.holo-feedback {
+  margin-top: 16px;
+  padding: 16px 22px;
+  border-radius: 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.holo-feedback.correct {
+  background: rgba(46, 229, 157, 0.2);
+  border: 2px solid var(--accent-green);
+}
+
+.holo-feedback.nudge {
+  background: rgba(255, 122, 26, 0.2);
+  border: 2px solid var(--accent-orange);
+}
+
+.specimen-ring {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.specimen-pod {
+  padding: 18px 12px;
+  border-radius: 22px;
+  border: 3px solid rgba(0, 212, 255, 0.55);
+  background: rgba(12, 18, 48, 0.72);
+  color: var(--text-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.specimen-pod:active {
+  transform: scale(0.96);
+}
+
+.specimen-pod.visited {
+  border-color: var(--accent-yellow);
+}
+
+.specimen-pod img {
+  width: 130px;
+  height: 110px;
+  object-fit: contain;
+}
+
+.specimen-name {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--accent-yellow);
+}
+
+.specimen-power {
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+.specimen-status {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--electric-blue);
+}
+
+.specimen-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.specimen-detail-img {
+  width: 240px;
+  height: 200px;
+  object-fit: contain;
+}
+
+.specimen-explanation {
+  font-size: 26px;
+  line-height: 1.4;
+  margin: 0;
+}
