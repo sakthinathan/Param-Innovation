@@ -1,215 +1,215 @@
 {
   "vo": {
     "vo_s2_01": {
-      "src": "assets/audio/vo/vo_s2_01.m4a",
+      "src": "assets/audio/vo/vo_s2_01.wav",
       "speaker": "WATTSON",
       "text": "Namaste and welcome, future scientists! I am Professor Wattson, and this is my magnificent DNA Lab!",
-      "durationMs": 6481
+      "durationMs": 8784
     },
     "vo_s2_02": {
-      "src": "assets/audio/vo/vo_s2_02.m4a",
+      "src": "assets/audio/vo/vo_s2_02.wav",
       "speaker": "B.I.T.",
       "text": "And I am B.I.T., Biological Intelligence Technician. Someone has to keep the Professor's wild ideas grounded.",
-      "durationMs": 5635
+      "durationMs": 8736
     },
     "vo_s2_03": {
-      "src": "assets/audio/vo/vo_s2_03.m4a",
+      "src": "assets/audio/vo/vo_s2_03.wav",
       "speaker": "WATTSON",
       "text": "Inside every living cell is DNA, nature's tiny instruction manual! It guides how a creature grows, looks, and functions.",
-      "durationMs": 7442
+      "durationMs": 10728
     },
     "vo_s2_04": {
-      "src": "assets/audio/vo/vo_s2_04.m4a",
+      "src": "assets/audio/vo/vo_s2_04.wav",
       "speaker": "WATTSON",
       "text": "So today I ask: what if we borrow a bird's DNA to fly? Science doesn't say impossible. It says, let's investigate!",
-      "durationMs": 7660
+      "durationMs": 10344
     },
     "vo_s3_01": {
-      "src": "assets/audio/vo/vo_s3_01.m4a",
+      "src": "assets/audio/vo/vo_s3_01.wav",
       "speaker": "B.I.T.",
       "text": "Professor, please remember that real genetics does not work like a kitchen blender.",
-      "durationMs": 3476
+      "durationMs": 6120
     },
     "vo_s3_02": {
-      "src": "assets/audio/vo/vo_s3_02.m4a",
+      "src": "assets/audio/vo/vo_s3_02.wav",
       "speaker": "WATTSON",
       "text": "Nonsense, B.I.T.! One drop of human code, one dash of eagle code! Activating the Super Synthesizer in 3, 2, 1!",
-      "durationMs": 7503
+      "durationMs": 11760
     },
     "vo_s3_03": {
-      "src": "assets/audio/vo/vo_s3_03.m4a",
+      "src": "assets/audio/vo/vo_s3_03.wav",
       "speaker": "B.I.T.",
       "text": "Professor, your confidence is impressive. Your experiment is not.",
-      "durationMs": 3404
+      "durationMs": 5160
     },
     "vo_s4_prompt": {
-      "src": "assets/audio/vo/vo_s4_prompt.m4a",
+      "src": "assets/audio/vo/vo_s4_prompt.wav",
       "speaker": "B.I.T.",
       "text": "Before we check the real science, what do you think? Can human and bird DNA create a flying human?",
-      "durationMs": 5306
+      "durationMs": 7464
     },
     "vo_s4_wrong": {
-      "src": "assets/audio/vo/vo_s4_wrong.m4a",
+      "src": "assets/audio/vo/vo_s4_wrong.wav",
       "speaker": "B.I.T.",
       "text": "Fun comic-book idea, but not in real life! Simply combining DNA does not magically sprout wings or feathers. Let's see why!",
-      "durationMs": 6780
+      "durationMs": 11040
     },
     "vo_s4_right": {
-      "src": "assets/audio/vo/vo_s4_right.m4a",
+      "src": "assets/audio/vo/vo_s4_right.wav",
       "speaker": "WATTSON",
       "text": "Spot on! You are sharper than my Super Synthesizer! Let's look at the real science.",
-      "durationMs": 4897
+      "durationMs": 6744
     },
     "vo_s5_01": {
-      "src": "assets/audio/vo/vo_s5_01.m4a",
+      "src": "assets/audio/vo/vo_s5_01.wav",
       "speaker": "B.I.T.",
       "text": "That Super Synthesizer was cartoon fiction. In real science, DNA is not a soup recipe where you stir in one ingredient to get a superpower.",
-      "durationMs": 7675
+      "durationMs": 11160
     },
     "vo_s5_02": {
-      "src": "assets/audio/vo/vo_s5_02.m4a",
+      "src": "assets/audio/vo/vo_s5_02.wav",
       "speaker": "WATTSON",
       "text": "Aha! A bird's flight needs thousands of genes working together: hollow bones, strong chest muscles, feathers, lungs, and a brain wired to fly!",
-      "durationMs": 8977
+      "durationMs": 12648
     },
     "vo_s5_03": {
-      "src": "assets/audio/vo/vo_s5_03.m4a",
+      "src": "assets/audio/vo/vo_s5_03.wav",
       "speaker": "B.I.T.",
       "text": "One gene cannot transfer a whole complex ability, and humans cannot create human-animal hybrids. Every species evolved its own specialised toolkit.",
-      "durationMs": 8130
+      "durationMs": 11472
     },
     "vo_s6_intro": {
-      "src": "assets/audio/vo/vo_s6_intro.m4a",
+      "src": "assets/audio/vo/vo_s6_intro.wav",
       "speaker": "WATTSON",
       "text": "Instead of mixing DNA, let's explore how five amazing animals evolved their own specialised superpowers! Tap any animal to inspect it.",
-      "durationMs": 8138
+      "durationMs": 10944
     },
     "vo_s6_eagle": {
-      "src": "assets/audio/vo/vo_s6_eagle.m4a",
+      "src": "assets/audio/vo/vo_s6_eagle.wav",
       "speaker": "B.I.T.",
       "text": "Eagles have densely packed light-sensing cells and specialised eye shapes, letting them spot small prey from kilometres away.",
-      "durationMs": 6171
+      "durationMs": 8904
     },
     "vo_s6_eagle_react": {
-      "src": "assets/audio/vo/vo_s6_eagle_react.m4a",
+      "src": "assets/audio/vo/vo_s6_eagle_react.wav",
       "speaker": "WATTSON",
       "text": "Even with my goggles, I still misplace my keys on my own desk!",
-      "durationMs": 4009
+      "durationMs": 5616
     },
     "vo_s6_cheetah": {
-      "src": "assets/audio/vo/vo_s6_cheetah.m4a",
+      "src": "assets/audio/vo/vo_s6_cheetah.wav",
       "speaker": "B.I.T.",
       "text": "Cheetahs evolved flexible spines, specialised fast-twitch muscles, and non-retractable claws for grip, reaching highway speeds in seconds.",
-      "durationMs": 7640
+      "durationMs": 11328
     },
     "vo_s6_cheetah_react": {
-      "src": "assets/audio/vo/vo_s6_cheetah_react.m4a",
+      "src": "assets/audio/vo/vo_s6_cheetah_react.wav",
       "speaker": "WATTSON",
       "text": "My lab chair has wheels, which is almost as fast, until I hit the wall!",
-      "durationMs": 4609
+      "durationMs": 6288
     },
     "vo_s6_dolphin": {
-      "src": "assets/audio/vo/vo_s6_dolphin.m4a",
+      "src": "assets/audio/vo/vo_s6_dolphin.wav",
       "speaker": "B.I.T.",
       "text": "Dolphins send out high-frequency clicks and read the returning echoes through specialised jaw and brain structures to see underwater.",
-      "durationMs": 6316
+      "durationMs": 9528
     },
     "vo_s6_dolphin_react": {
-      "src": "assets/audio/vo/vo_s6_dolphin_react.m4a",
+      "src": "assets/audio/vo/vo_s6_dolphin_react.wav",
       "speaker": "WATTSON",
       "text": "Like biological sonar! Better than shouting hello in a dark hallway.",
-      "durationMs": 4051
+      "durationMs": 5280
     },
     "vo_s6_gecko": {
-      "src": "assets/audio/vo/vo_s6_gecko.m4a",
+      "src": "assets/audio/vo/vo_s6_gecko.wav",
       "speaker": "B.I.T.",
       "text": "Gecko toes are covered in millions of microscopic hairs called setae that use gentle molecular attraction to cling to smooth walls without glue.",
-      "durationMs": 6885
+      "durationMs": 10464
     },
     "vo_s6_gecko_react": {
-      "src": "assets/audio/vo/vo_s6_gecko_react.m4a",
+      "src": "assets/audio/vo/vo_s6_gecko_react.wav",
       "speaker": "WATTSON",
       "text": "Incredible! And zero sticky tape residue on the lab ceiling!",
-      "durationMs": 3481
+      "durationMs": 4848
     },
     "vo_s6_bat": {
-      "src": "assets/audio/vo/vo_s6_bat.m4a",
+      "src": "assets/audio/vo/vo_s6_bat.wav",
       "speaker": "B.I.T.",
       "text": "Bats are the only mammals capable of true powered flight, combining elongated finger-bone wings with sharp echolocation in the dark.",
-      "durationMs": 6746
+      "durationMs": 9552
     },
     "vo_s6_bat_react": {
-      "src": "assets/audio/vo/vo_s6_bat_react.m4a",
+      "src": "assets/audio/vo/vo_s6_bat_react.wav",
       "speaker": "WATTSON",
       "text": "Night-vision sound radar and wings? Nature truly is the ultimate engineer!",
-      "durationMs": 4388
+      "durationMs": 5856
     },
     "vo_s7_01": {
-      "src": "assets/audio/vo/vo_s7_01.m4a",
+      "src": "assets/audio/vo/vo_s7_01.wav",
       "speaker": "WATTSON",
       "text": "We may not have eagle eyes or gecko toes, but humans have a superpower of our own: curiosity, reasoning, and working together!",
-      "durationMs": 7571
+      "durationMs": 10512
     },
     "vo_s7_02": {
-      "src": "assets/audio/vo/vo_s7_02.m4a",
+      "src": "assets/audio/vo/vo_s7_02.wav",
       "speaker": "B.I.T.",
       "text": "By studying nature, humans invent microscopes, aircraft, sonar, and life-saving medicines, without needing wings of our own.",
-      "durationMs": 7268
+      "durationMs": 10968
     },
     "vo_s8_01": {
-      "src": "assets/audio/vo/vo_s8_01.m4a",
+      "src": "assets/audio/vo/vo_s8_01.wav",
       "speaker": "WATTSON",
       "text": "Take modern medicine! Genetic research lets scientists read the code of viruses and design safe vaccines.",
-      "durationMs": 6206
+      "durationMs": 8448
     },
     "vo_s8_02": {
-      "src": "assets/audio/vo/vo_s8_02.m4a",
+      "src": "assets/audio/vo/vo_s8_02.wav",
       "speaker": "B.I.T.",
       "text": "Some vaccines use a harmless genetic instruction, like a practice blueprint, to train our immune system. Vaccines do not change your DNA or create animal hybrids.",
-      "durationMs": 9020
+      "durationMs": 13200
     },
     "vo_s9_prompt": {
-      "src": "assets/audio/vo/vo_s9_prompt.m4a",
+      "src": "assets/audio/vo/vo_s9_prompt.wav",
       "speaker": "WATTSON",
       "text": "One last big question for you, scientist! Should scientists create anything they have the technology to create?",
-      "durationMs": 6306
+      "durationMs": 8376
     },
     "vo_s9_wrong": {
-      "src": "assets/audio/vo/vo_s9_wrong.m4a",
+      "src": "assets/audio/vo/vo_s9_wrong.wav",
       "speaker": "B.I.T.",
       "text": "Careful! Just because a technology exists does not mean it is safe or wise to use without testing. Responsible science always checks safety, evidence, and ethics first.",
-      "durationMs": 9384
+      "durationMs": 13728
     },
     "vo_s9_right": {
-      "src": "assets/audio/vo/vo_s9_right.m4a",
+      "src": "assets/audio/vo/vo_s9_right.wav",
       "speaker": "WATTSON",
       "text": "Exactly right! Scientific breakthroughs are powerful tools. They require careful safety testing, honest evidence, and ethical responsibility.",
-      "durationMs": 8811
+      "durationMs": 11496
     },
     "vo_s10_01": {
-      "src": "assets/audio/vo/vo_s10_01.m4a",
+      "src": "assets/audio/vo/vo_s10_01.wav",
       "speaker": "WATTSON",
       "text": "Remember: the greatest superpower is knowledge. Use it wisely! Now, if you'll excuse me, I have an idea for a toast-buttering rocket!",
-      "durationMs": 8335
+      "durationMs": 11328
     },
     "vo_s10_02": {
-      "src": "assets/audio/vo/vo_s10_02.m4a",
+      "src": "assets/audio/vo/vo_s10_02.wav",
       "speaker": "B.I.T.",
       "text": "I am already calling the fire extinguisher. Thank you for visiting the DNA Lab, human friends!",
-      "durationMs": 5205
+      "durationMs": 7704
     }
   },
   "bgm": {
-    "bgm_attract": "assets/audio/bgm/bgm_attract.m4a",
-    "bgm_lab": "assets/audio/bgm/bgm_lab.m4a",
-    "bgm_finale": "assets/audio/bgm/bgm_finale.m4a"
+    "bgm_attract": "assets/audio/bgm/bgm_attract.wav",
+    "bgm_lab": "assets/audio/bgm/bgm_lab.wav",
+    "bgm_finale": "assets/audio/bgm/bgm_finale.wav"
   },
   "sfx": {
-    "sfx_tap": "assets/audio/sfx/sfx_tap.m4a",
-    "sfx_confetti": "assets/audio/sfx/sfx_confetti.m4a",
-    "sfx_scan": "assets/audio/sfx/sfx_scan.m4a",
-    "sfx_correct": "assets/audio/sfx/sfx_correct.m4a",
-    "sfx_nudge": "assets/audio/sfx/sfx_nudge.m4a",
-    "sfx_whoosh": "assets/audio/sfx/sfx_whoosh.m4a"
+    "sfx_tap": "assets/audio/sfx/sfx_tap.wav",
+    "sfx_confetti": "assets/audio/sfx/sfx_confetti.wav",
+    "sfx_scan": "assets/audio/sfx/sfx_scan.wav",
+    "sfx_correct": "assets/audio/sfx/sfx_correct.wav",
+    "sfx_nudge": "assets/audio/sfx/sfx_nudge.wav",
+    "sfx_whoosh": "assets/audio/sfx/sfx_whoosh.wav"
   }
 }
