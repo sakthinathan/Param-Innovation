@@ -1,6 +1,6 @@
 /**
  * Single-layer offline <video> controller for 1920x1080 H.264 MP4 playback.
- * Falls back to a clearly labelled placeholder animation layer when MP4s are not yet present.
+ * Includes deterministic safety timeouts so timelines never hang.
  */
 
 let activeVideoEl = null;
@@ -24,12 +24,9 @@ export function stopVideo() {
 }
 
 /**
- * Attempts to play a local MP4 video; if missing, shows clearly labelled placeholder state.
- * @param {string|undefined} videoSrc
- * @param {{ loop?: boolean, durationMs?: number }} opts
- * @returns {Promise<'video'|'placeholder'|'aborted'>}
+ * Attempts to play a local MP4 video; never hangs if playback stalls or is missing.
  */
-export function playSceneVideo(videoSrc, { loop = false, durationMs = 5000 } = {}) {
+export function playSceneVideo(videoSrc, { loop = false, durationMs = 6000 } = {}) {
   playbackAborted = false;
   if (!activeVideoEl || !videoSrc) {
     showPlaceholderLabel(videoSrc);
@@ -38,25 +35,27 @@ export function playSceneVideo(videoSrc, { loop = false, durationMs = 5000 } = {
 
   return new Promise((resolve) => {
     let settled = false;
+    let safetyTimer = null;
+
+    const cleanup = () => {
+      if (safetyTimer) clearTimeout(safetyTimer);
+      activeVideoEl.removeEventListener('canplay', onCanPlay);
+      activeVideoEl.removeEventListener('ended', onEnded);
+      activeVideoEl.removeEventListener('error', onError);
+    };
+
     const finish = (result) => {
       if (settled) return;
       settled = true;
+      cleanup();
       resolve(result);
     };
-
-    activeVideoEl.loop = loop;
-    activeVideoEl.muted = true; // Audio is driven by synced audio.js VO/BGM
-    activeVideoEl.playsInline = true;
-    activeVideoEl.src = videoSrc;
 
     const onCanPlay = () => {
       if (playbackAborted) return finish('aborted');
       activeBadgeEl?.classList.add('hidden');
       activeVideoEl.classList.remove('hidden');
-      activeVideoEl.play().catch(() => {
-        showPlaceholderLabel(videoSrc);
-        waitPlaceholder(durationMs, loop).then(finish);
-      });
+      activeVideoEl.play().catch(() => {});
       if (loop) finish('video');
     };
 
@@ -68,16 +67,25 @@ export function playSceneVideo(videoSrc, { loop = false, durationMs = 5000 } = {
       waitPlaceholder(durationMs, loop).then(finish);
     };
 
+    if (!loop) {
+      safetyTimer = setTimeout(() => finish('timeout'), durationMs + 1500);
+    }
+
+    activeVideoEl.loop = loop;
+    activeVideoEl.muted = true;
+    activeVideoEl.playsInline = true;
     activeVideoEl.addEventListener('canplay', onCanPlay, { once: true });
     activeVideoEl.addEventListener('ended', onEnded, { once: true });
     activeVideoEl.addEventListener('error', onError, { once: true });
+    activeVideoEl.src = videoSrc;
+    activeVideoEl.load();
   });
 }
 
 function showPlaceholderLabel(videoSrc) {
   if (!activeBadgeEl) return;
   const name = videoSrc ? videoSrc.split('/').pop() : 'animation';
-  activeBadgeEl.textContent = `PLACEHOLDER ANIMATION (${name} — MP4 pending Phase D)`;
+  activeBadgeEl.textContent = `PLACEHOLDER ANIMATION (${name})`;
   activeBadgeEl.classList.remove('hidden');
 }
 

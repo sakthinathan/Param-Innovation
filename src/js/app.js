@@ -8,6 +8,7 @@ import {
   setMuted,
   stopAllAudio,
   stopVoice,
+  unlockAudio,
 } from './audio.js';
 import { initInactivityMonitor, setInactivityPaused } from './inactivity.js';
 import { initVideoController, playSceneVideo, stopVideo } from './video.js';
@@ -244,6 +245,7 @@ async function renderCurrentScene() {
     applyCharacterStates('idle_confident', 'hover_idle');
     el('attract-tap-area')?.addEventListener('click', () => {
       if (!canAcceptTap()) return;
+      unlockAudio();
       playUiTone('tap');
       if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
@@ -438,7 +440,12 @@ async function bootstrap() {
   initInactivityMonitor(() => resetToAttract(true));
 
   try {
-    const [contentRes] = await Promise.all([fetch('data/content.json'), loadAudioManifest()]);
+    const [contentRes] = await Promise.all([
+      fetch('data/content.json'),
+      loadAudioManifest(),
+      fetchSvgText('assets/characters/char_wattson.svg'),
+      fetchSvgText('assets/characters/char_bit.svg'),
+    ]);
     if (!contentRes.ok) throw new Error(`HTTP ${contentRes.status}`);
     contentData = await contentRes.json();
     renderCurrentScene();

@@ -1,10 +1,14 @@
 /**
  * Offline local audio manager for VO sequences, BGM loops, and SFX.
+ * Uses reusable <audio> elements unlocked on first user gesture for reliable playback.
  */
 
 let manifest = null;
-let currentVoice = null;
-let currentBgm = null;
+const voiceEl = new Audio();
+const bgmEl = new Audio();
+const sfxEl = new Audio();
+bgmEl.loop = true;
+
 let currentBgmKey = null;
 let sequenceCancelled = false;
 let isMuted = false;
@@ -21,52 +25,78 @@ export async function loadAudioManifest() {
   return manifest;
 }
 
+/**
+ * Must be called synchronously inside the first tap/click handler
+ * to unlock HTMLAudioElement playback for subsequent async scenes.
+ */
+export function unlockAudio() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) {
+      const ctx = new Ctx();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      g.gain.value = 0.0001;
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.02);
+    }
+  } catch {
+    // Ignore if WebAudio unavailable
+  }
+
+  for (const el of [voiceEl, bgmEl, sfxEl]) {
+    if (!el.src) {
+      el.muted = true;
+      el.play().then(() => el.pause()).catch(() => {});
+      el.muted = isMuted;
+    }
+  }
+}
+
 export function setMuted(muted) {
   isMuted = Boolean(muted);
-  if (currentVoice) currentVoice.muted = isMuted;
-  if (currentBgm) currentBgm.muted = isMuted;
+  voiceEl.muted = isMuted;
+  bgmEl.muted = isMuted;
+  sfxEl.muted = isMuted;
 }
 
 export function stopVoice() {
   sequenceCancelled = true;
-  if (currentVoice) {
-    currentVoice.pause();
-    currentVoice.removeAttribute('src');
-    currentVoice.load();
-    currentVoice = null;
-  }
+  voiceEl.pause();
+  voiceEl.removeAttribute('src');
+  voiceEl.load();
 }
 
 export function stopAllAudio() {
   stopVoice();
-  if (currentBgm) {
-    currentBgm.pause();
-    currentBgm.currentTime = 0;
-    currentBgm = null;
-    currentBgmKey = null;
-  }
+  bgmEl.pause();
+  bgmEl.removeAttribute('src');
+  bgmEl.load();
+  currentBgmKey = null;
 }
 
 export function playBgm(key) {
   if (!manifest?.bgm?.[key] || currentBgmKey === key) return;
-  if (currentBgm) {
-    currentBgm.pause();
-    currentBgm = null;
-  }
   currentBgmKey = key;
-  const audio = new Audio(manifest.bgm[key]);
-  audio.loop = true;
-  audio.volume = 0.25;
-  audio.muted = isMuted;
-  currentBgm = audio;
-  audio.play().catch(() => {});
+  bgmEl.pause();
+  bgmEl.src = manifest.bgm[key];
+  bgmEl.volume = 0.25;
+  bgmEl.muted = isMuted;
+  bgmEl.load();
+  bgmEl.play().catch(() => {});
 }
 
 export function playSfx(key) {
   if (isMuted || !manifest?.sfx?.[key]) return;
-  const audio = new Audio(manifest.sfx[key]);
-  audio.volume = 0.7;
-  audio.play().catch(() => {});
+  sfxEl.pause();
+  sfxEl.src = manifest.sfx[key];
+  sfxEl.volume = 0.7;
+  sfxEl.muted = isMuted;
+  sfxEl.load();
+  sfxEl.play().catch(() => {});
 }
 
 export function playUiTone(type = 'tap') {
@@ -81,17 +111,11 @@ export function playUiTone(type = 'tap') {
   playSfx(map[type] || 'sfx_tap');
 }
 
-/**
- * Plays a sequence of VO clips with synced caption & animation callbacks.
- * @param {Array<{voId: string, onStart?: Function}>} steps
- * @param {Function} onCaption (speaker, text) => void
- * @param {Function} onComplete () => void
- */
 export async function playVoiceSequence(steps, onCaption, onComplete) {
   stopVoice();
   sequenceCancelled = false;
 
-  if (currentBgm) currentBgm.volume = 0.12;
+  bgmEl.volume = 0.12;
 
   for (const step of steps) {
     if (sequenceCancelled) return;
@@ -104,7 +128,7 @@ export async function playVoiceSequence(steps, onCaption, onComplete) {
   }
 
   if (!sequenceCancelled) {
-    if (currentBgm) currentBgm.volume = 0.25;
+    bgmEl.volume = 0.25;
     onComplete?.();
   }
 }
@@ -113,24 +137,26 @@ function playSingleClip(src, fallbackMs = 3000) {
   return new Promise((resolve) => {
     if (sequenceCancelled) return resolve();
 
-    const audio = new Audio(src);
-    audio.muted = isMuted;
-    audio.volume = 1.0;
-    currentVoice = audio;
-
     let settled = false;
     const finish = () => {
       if (settled) return;
       settled = true;
       clearTimeout(safetyTimer);
+      voiceEl.removeEventListener('ended', finish);
+      voiceEl.removeEventListener('error', finish);
       resolve();
     };
 
-    const safetyTimer = setTimeout(finish, fallbackMs + 400);
-    audio.addEventListener('ended', finish, { once: true });
-    audio.addEventListener('error', finish, { once: true });
-    audio.play().catch(() => {
-      // If autoplay is blocked before first gesture, wait fallbackMs so captions still pace cleanly.
+    const safetyTimer = setTimeout(finish, fallbackMs + 600);
+    voiceEl.addEventListener('ended', finish, { once: true });
+    voiceEl.addEventListener('error', finish, { once: true });
+
+    voiceEl.muted = isMuted;
+    voiceEl.volume = 1.0;
+    voiceEl.src = src;
+    voiceEl.load();
+    voiceEl.play().catch(() => {
+      // Safety timer will still advance captions cleanly if play() is blocked
     });
   });
 }
