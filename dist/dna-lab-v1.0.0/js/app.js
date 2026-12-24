@@ -265,10 +265,8 @@ async function renderCurrentScene() {
       : '';
     root.innerHTML = buildCinematicStage(wattsonSvg, bitSvg, propHtml);
 
-    await Promise.all([
-      playSceneVideo(scene.video, { durationMs: 2500 }),
-      playSceneBeats(scene.beats, runId),
-    ]);
+    playSceneVideo(scene.video, { loop: true });
+    await playSceneBeats(scene.beats, runId);
     if (!isTimelineActive(runId)) return;
 
     const ok = await delay(500, runId);
