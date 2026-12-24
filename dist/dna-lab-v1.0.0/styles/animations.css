@@ -102,3 +102,46 @@
 .lab-lights-flash {
   animation: lab-flash 0.55s ease-in-out infinite;
 }
+
+/* Speaking & Interactive Kinetic Video Feel */
+@keyframes char-talk-bob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-10px) scale(1.03); }
+  50% { transform: translateY(-2px) scale(1.01); }
+  75% { transform: translateY(-12px) scale(1.04); }
+}
+
+@keyframes bit-talk-pulse {
+  0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.5)); }
+  50% { transform: translateY(-14px) scale(1.06); filter: drop-shadow(0 0 28px rgba(0, 212, 255, 0.95)); }
+}
+
+@keyframes prop-float-zoom {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-12px) scale(1.04); }
+}
+
+.speaking-wattson {
+  animation: char-talk-bob 0.85s ease-in-out infinite;
+  filter: drop-shadow(0 0 22px rgba(255, 212, 38, 0.45));
+}
+
+.speaking-bit {
+  animation: bit-talk-pulse 0.75s ease-in-out infinite;
+}
+
+.prop-kinetic {
+  animation: prop-float-zoom 3.2s ease-in-out infinite;
+  transition: transform 0.25s ease;
+}
+
+.char-slot-left,
+.char-slot-right {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.char-slot-left:active,
+.char-slot-right:active {
+  transform: scale(0.94);
+}

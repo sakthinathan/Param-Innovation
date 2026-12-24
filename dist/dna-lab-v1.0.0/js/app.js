@@ -51,7 +51,9 @@ async function fetchSvgText(path) {
   }
 }
 
-function applyCharacterStates(wattsonState, bitState) {
+function applyCharacterStates(wattsonState, bitState, activeSpeaker = null) {
+  const wSlot = el('wattson-slot');
+  const bSlot = el('bit-slot');
   const wSvg = document.querySelector('#wattson-slot svg');
   const bSvg = document.querySelector('#bit-slot svg');
   if (wSvg && wattsonState) {
@@ -60,6 +62,8 @@ function applyCharacterStates(wattsonState, bitState) {
   if (bSvg && bitState) {
     bSvg.setAttribute('class', `char-bit state-${bitState}`);
   }
+  wSlot?.classList.toggle('speaking-wattson', activeSpeaker === 'WATTSON');
+  bSlot?.classList.toggle('speaking-bit', activeSpeaker === 'B.I.T.');
 }
 
 function showConfettiBurst(count = 36) {
@@ -176,11 +180,25 @@ function setActions(buttons) {
 function buildCinematicStage(wattsonSvg, bitSvg, centerHtml = '') {
   return `
     <div class="cinematic-stage scene-enter">
-      <div id="wattson-slot" class="char-slot-left">${wattsonSvg}</div>
+      <div id="wattson-slot" class="char-slot-left" title="Tap Professor Wattson">${wattsonSvg}</div>
       <div id="center-stage" class="center-stage-area">${centerHtml}</div>
-      <div id="bit-slot" class="char-slot-right">${bitSvg}</div>
+      <div id="bit-slot" class="char-slot-right" title="Tap B.I.T.">${bitSvg}</div>
     </div>
   `;
+}
+
+function wireCharacterTapReactions() {
+  el('wattson-slot')?.addEventListener('click', () => {
+    if (!canAcceptTap()) return;
+    playUiTone('tap');
+    showConfettiBurst(14);
+    applyCharacterStates('celebrate_wave', null, 'WATTSON');
+  });
+  el('bit-slot')?.addEventListener('click', () => {
+    if (!canAcceptTap()) return;
+    playUiTone('scan');
+    applyCharacterStates(null, 'happy_sparkle', 'B.I.T.');
+  });
 }
 
 function playSceneBeats(beats, runId) {
@@ -188,12 +206,12 @@ function playSceneBeats(beats, runId) {
     if (!beats?.length) return resolve();
     const steps = beats.map((b) => ({
       voId: b.voId,
-      onStart: () => {
+      onStart: (entry) => {
         if (!isTimelineActive(runId)) return;
-        applyCharacterStates(b.wattson, b.bit);
+        applyCharacterStates(b.wattson, b.bit, entry?.speaker || null);
         const propImg = document.getElementById('stage-prop-img');
         if (propImg) {
-          propImg.className = b.propAnim || '';
+          propImg.className = b.propAnim || 'prop-kinetic';
         }
         if (b.sfx) {
           playSfx(b.sfx);
@@ -201,7 +219,10 @@ function playSceneBeats(beats, runId) {
         }
       },
     }));
-    playVoiceSequence(steps, setCaption, () => resolve());
+    playVoiceSequence(steps, setCaption, () => {
+      applyCharacterStates(null, null, null);
+      resolve();
+    });
   });
 }
 
@@ -261,9 +282,10 @@ async function renderCurrentScene() {
   if (scene.type === 'story') {
     setInactivityPaused(true);
     const propHtml = scene.prop
-      ? `<img id="stage-prop-img" src="${scene.prop}" alt="" style="max-width: 560px; max-height: 440px; object-fit: contain;" />`
+      ? `<img id="stage-prop-img" class="prop-kinetic" src="${scene.prop}" alt="" style="max-width: 560px; max-height: 440px; object-fit: contain;" />`
       : '';
     root.innerHTML = buildCinematicStage(wattsonSvg, bitSvg, propHtml);
+    wireCharacterTapReactions();
 
     playSceneVideo(scene.video, { loop: true });
     await playSceneBeats(scene.beats, runId);
@@ -278,6 +300,7 @@ async function renderCurrentScene() {
     setInactivityPaused(false);
     playSceneVideo(scene.video, { loop: true });
     root.innerHTML = buildCinematicStage(wattsonSvg, bitSvg, '<div id="holo-mount" style="width: 100%; display: flex; justify-content: center;"></div>');
+    wireCharacterTapReactions();
     applyCharacterStates('idle_confident', 'address_visitor');
 
     const mount = el('holo-mount');
@@ -308,6 +331,7 @@ async function renderCurrentScene() {
     setInactivityPaused(false);
     playSceneVideo(scene.video, { loop: true });
     root.innerHTML = buildCinematicStage(wattsonSvg, bitSvg, '<div id="holo-mount" style="width: 100%; display: flex; justify-content: center;"></div>');
+    wireCharacterTapReactions();
     applyCharacterStates('excited_explain', 'hover_idle');
 
     const mount = el('holo-mount');
