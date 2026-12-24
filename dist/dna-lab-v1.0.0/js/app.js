@@ -286,6 +286,9 @@ async function renderCurrentScene() {
       : '';
     root.innerHTML = buildCinematicStage(wattsonSvg, bitSvg, propHtml);
     wireCharacterTapReactions();
+    setActions([
+      { label: 'NEXT ⏭', variant: 'secondary', onClick: () => goToScene(state.sceneIndex + 1) },
+    ]);
 
     playSceneVideo(scene.video, { loop: true });
     await playSceneBeats(scene.beats, runId);
@@ -321,6 +324,9 @@ async function renderCurrentScene() {
     };
 
     renderQuestionOverlay(mount, scene, null, handleAnswer);
+    setActions([
+      { label: 'NEXT ⏭', variant: 'secondary', onClick: () => goToScene(state.sceneIndex + 1) },
+    ]);
     if (scene.voPrompt) {
       playVoiceSequence([{ voId: scene.voPrompt }], setCaption);
     }
@@ -384,6 +390,9 @@ async function renderCurrentScene() {
     };
 
     showRing(true);
+    setActions([
+      { label: 'NEXT ⏭', variant: 'secondary', onClick: () => goToScene(state.sceneIndex + 1) },
+    ]);
     return;
   }
 
