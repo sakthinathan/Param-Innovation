@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220">
+  <circle cx="130" cy="110" r="96" fill="#1e1248" stroke="#00d4ff" stroke-width="4"/>
+  <!-- Dolphin Arc -->
+  <path d="M60 138 Q92 74 156 80 Q186 84 202 104 Q174 112 162 108 Q128 112 104 148 Q84 142 60 138 Z" fill="#38bdf8" stroke="#1b265e" stroke-width="4"/>
+  <circle cx="164" cy="96" r="4" fill="#0c1230"/>
+  <!-- Sonar Waves -->
+  <path d="M206 90 Q222 106 206 122" fill="none" stroke="#ffd426" stroke-width="4" stroke-linecap="round"/>
+  <path d="M220 82 Q242 106 220 130" fill="none" stroke="#00d4ff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

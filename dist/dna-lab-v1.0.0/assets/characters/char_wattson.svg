@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" class="char-wattson">
+  <defs>
+    <linearGradient id="w-coat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#ebe6ff"/>
+      <stop offset="100%" stop-color="#cfc5f5"/>
+    </linearGradient>
+    <linearGradient id="w-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7c89c"/>
+      <stop offset="100%" stop-color="#e39f6b"/>
+    </linearGradient>
+    <linearGradient id="w-navy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b265e"/>
+      <stop offset="100%" stop-color="#0c1230"/>
+    </linearGradient>
+    <linearGradient id="w-purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+    <filter id="w-shadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#050817" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="180" cy="496" rx="90" ry="16" fill="#050817" opacity="0.45"/>
+
+  <g class="wattson-body" filter="url(#w-shadow)">
+    <!-- Legs & Yellow-Navy Sneakers -->
+    <rect x="132" y="395" width="32" height="68" rx="12" fill="url(#w-navy)"/>
+    <rect x="196" y="395" width="32" height="68" rx="12" fill="url(#w-navy)"/>
+    <path d="M116 458 Q148 446 172 462 L172 486 Q140 492 112 484 Z" fill="#ffd426" stroke="#1b265e" stroke-width="5"/>
+    <path d="M188 462 Q212 446 244 458 L248 484 Q220 492 188 486 Z" fill="#ffd426" stroke="#1b265e" stroke-width="5"/>
+
+    <!-- Lab Coat Torso -->
+    <path d="M104 205 Q180 185 256 205 L278 402 Q180 422 82 402 Z" fill="url(#w-coat)" stroke="#1b265e" stroke-width="5"/>
+    <!-- Electric-Blue Lapel Trim -->
+    <path d="M142 204 L172 300 L146 312 L120 212 Z" fill="#00d4ff" opacity="0.85"/>
+    <path d="M218 204 L188 300 L214 312 L240 212 Z" fill="#00d4ff" opacity="0.85"/>
+    <!-- Navy Turtleneck -->
+    <path d="M144 192 Q180 180 216 192 L200 285 L180 305 L160 285 Z" fill="url(#w-navy)"/>
+    <!-- Yellow Atom Pin -->
+    <circle cx="212" cy="252" r="10" fill="#ffd426" stroke="#1b265e" stroke-width="2.5"/>
+    <ellipse cx="212" cy="252" rx="15" ry="5" fill="none" stroke="#ffd426" stroke-width="2" transform="rotate(30 212 252)"/>
+    <ellipse cx="212" cy="252" rx="15" ry="5" fill="none" stroke="#ffd426" stroke-width="2" transform="rotate(-30 212 252)"/>
+
+    <!-- Orange Utility Belt -->
+    <rect x="94" y="318" width="172" height="24" rx="10" fill="#ff7a1a" stroke="#1b265e" stroke-width="4"/>
+    <rect x="160" y="312" width="40" height="36" rx="8" fill="#ffd426" stroke="#1b265e" stroke-width="4"/>
+
+    <!-- Left Arm & Purple Glove -->
+    <g class="wattson-arm-left">
+      <path d="M104 218 Q64 252 72 306" fill="none" stroke="url(#w-coat)" stroke-width="34" stroke-linecap="round"/>
+      <path d="M104 218 Q64 252 72 306" fill="none" stroke="#1b265e" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="74" cy="316" r="20" fill="url(#w-purple)" stroke="#1b265e" stroke-width="4"/>
+    </g>
+
+    <!-- Right Arm & Purple Glove -->
+    <g class="wattson-arm-right">
+      <path d="M256 218 Q296 252 288 306" fill="none" stroke="url(#w-coat)" stroke-width="34" stroke-linecap="round"/>
+      <path d="M256 218 Q296 252 288 306" fill="none" stroke="#1b265e" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="286" cy="316" r="20" fill="url(#w-purple)" stroke="#1b265e" stroke-width="4"/>
+    </g>
+
+    <!-- Head -->
+    <g class="wattson-head">
+      <!-- Wild Silver-White Hair -->
+      <path d="M96 130 Q74 80 118 68 Q134 26 184 42 Q232 22 250 70 Q288 86 264 134 Z" fill="#f1f5f9" stroke="#1b265e" stroke-width="5"/>
+      <!-- Electric-Blue Hair Streak -->
+      <path d="M168 42 Q196 36 216 74 Q190 66 170 84 Z" fill="#00d4ff"/>
+      <!-- Face -->
+      <ellipse cx="180" cy="134" rx="64" ry="66" fill="url(#w-skin)" stroke="#1b265e" stroke-width="5"/>
+      <!-- Eyes & Expressive Eyebrows -->
+      <ellipse cx="156" cy="128" rx="11" ry="14" fill="#ffffff" stroke="#1b265e" stroke-width="3"/>
+      <ellipse cx="204" cy="128" rx="11" ry="14" fill="#ffffff" stroke="#1b265e" stroke-width="3"/>
+      <circle cx="158" cy="130" r="5.5" fill="#1b265e"/>
+      <circle cx="202" cy="130" r="5.5" fill="#1b265e"/>
+      <circle cx="160" cy="127" r="2" fill="#ffffff"/>
+      <circle cx="204" cy="127" r="2" fill="#ffffff"/>
+      <path d="M140 106 Q156 96 170 106" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+      <path d="M190 106 Q204 96 220 106" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+      <!-- Smile & Bushy Moustache -->
+      <path d="M146 156 Q164 144 180 154 Q196 144 214 156 Q198 172 180 166 Q162 172 146 156 Z" fill="#f8fafc" stroke="#1b265e" stroke-width="3"/>
+      <path d="M160 174 Q180 188 200 174" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Forehead Goggles (moves down in goggles_experiment state) -->
+      <g class="wattson-goggles">
+        <rect x="116" y="76" width="128" height="16" rx="8" fill="#ff7a1a" stroke="#1b265e" stroke-width="3"/>
+        <circle cx="152" cy="84" r="22" fill="#00d4ff" fill-opacity="0.45" stroke="#ffd426" stroke-width="6"/>
+        <circle cx="208" cy="84" r="22" fill="#00d4ff" fill-opacity="0.45" stroke="#ffd426" stroke-width="6"/>
+        <path d="M140 76 L150 68" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+        <path d="M196 76 L206 68" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+      </g>
+    </g>
+  </g>
+</svg>

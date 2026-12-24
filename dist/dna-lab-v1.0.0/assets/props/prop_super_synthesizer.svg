@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 420">
+  <defs>
+    <linearGradient id="pod-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <!-- Base Console -->
+  <rect x="64" y="300" width="252" height="92" rx="22" fill="#1e293b" stroke="#00d4ff" stroke-width="5"/>
+  <!-- Big Orange Launch Button -->
+  <ellipse cx="190" cy="346" rx="44" ry="22" fill="#ff7a1a" stroke="#ffd426" stroke-width="5"/>
+  <!-- Glass Chamber -->
+  <rect x="92" y="72" width="196" height="228" rx="48" fill="url(#pod-glass)" stroke="#00d4ff" stroke-width="5"/>
+  <!-- Top Cap -->
+  <rect x="112" y="42" width="156" height="36" rx="14" fill="#2e1065" stroke="#ffd426" stroke-width="4"/>
+  <!-- Harmless Confetti & Paper Plane -->
+  <circle cx="150" cy="145" r="10" fill="#ffd426"/>
+  <circle cx="225" cy="128" r="9" fill="#ff7a1a"/>
+  <rect x="172" y="182" width="18" height="10" rx="3" fill="#2ee59d" transform="rotate(25 181 187)"/>
+  <polygon points="155,220 235,190 190,242" fill="#f8fafc" stroke="#1b265e" stroke-width="3"/>
+</svg>

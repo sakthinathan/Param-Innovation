@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220">
+  <circle cx="130" cy="110" r="96" fill="#1e1248" stroke="#ffd426" stroke-width="4"/>
+  <!-- Speed Lines -->
+  <line x1="36" y1="88" x2="88" y2="88" stroke="#00d4ff" stroke-width="5" stroke-linecap="round"/>
+  <line x1="28" y1="112" x2="76" y2="112" stroke="#ffd426" stroke-width="5" stroke-linecap="round"/>
+  <!-- Cheetah Silhouette / Head -->
+  <path d="M76 144 Q112 90 164 84 Q194 76 202 102 Q188 118 164 122 L152 152 L134 152 L138 128 L104 132 L88 152 Z" fill="#fbbf24" stroke="#1b265e" stroke-width="4"/>
+  <circle cx="136" cy="108" r="4" fill="#1b265e"/>
+  <circle cx="152" cy="104" r="4" fill="#1b265e"/>
+  <circle cx="122" cy="116" r="4" fill="#1b265e"/>
+  <circle cx="182" cy="96" r="4" fill="#1b265e"/>
+</svg>

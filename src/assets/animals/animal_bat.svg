@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220">
+  <circle cx="130" cy="110" r="96" fill="#1e1248" stroke="#ff7a1a" stroke-width="4"/>
+  <!-- Bat Wings & Body -->
+  <path d="M130 92 L118 70 L126 86 L134 86 L142 70 L130 92 Z" fill="#a78bfa" stroke="#1b265e" stroke-width="3"/>
+  <path d="M46 96 Q84 68 120 96 L120 132 Q92 118 68 134 Q54 114 46 96 Z" fill="#7c3aed" stroke="#1b265e" stroke-width="4"/>
+  <path d="M214 96 Q176 68 140 96 L140 132 Q168 118 192 134 Q206 114 214 96 Z" fill="#7c3aed" stroke="#1b265e" stroke-width="4"/>
+  <ellipse cx="130" cy="116" rx="18" ry="26" fill="#a78bfa" stroke="#1b265e" stroke-width="4"/>
+  <circle cx="124" cy="108" r="3" fill="#ffd426"/>
+  <circle cx="136" cy="108" r="3" fill="#ffd426"/>
+  <!-- Sonar Rings -->
+  <path d="M104 156 Q130 172 156 156" fill="none" stroke="#00d4ff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M92 170 Q130 190 168 170" fill="none" stroke="#ffd426" stroke-width="3" stroke-linecap="round"/>
+</svg>

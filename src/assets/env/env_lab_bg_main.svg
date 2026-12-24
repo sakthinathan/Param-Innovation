@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="lab-wall" cx="55%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#3b1d7a"/>
+      <stop offset="48%" stop-color="#1e1248"/>
+      <stop offset="100%" stop-color="#090d24"/>
+    </radialGradient>
+    <linearGradient id="lab-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131b47"/>
+      <stop offset="100%" stop-color="#070a1c"/>
+    </linearGradient>
+    <linearGradient id="tube-glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#lab-wall)"/>
+
+  <!-- Comic Futuristic Panels -->
+  <path d="M0 160 L340 160 L420 260 L420 760 L0 760 Z" fill="#151038" stroke="#00d4ff" stroke-opacity="0.25" stroke-width="4"/>
+  <path d="M1920 160 L1580 160 L1500 260 L1500 760 L1920 760 Z" fill="#151038" stroke="#00d4ff" stroke-opacity="0.25" stroke-width="4"/>
+
+  <!-- Glowing Energy Tubes -->
+  <rect x="110" y="210" width="76" height="460" rx="38" fill="url(#tube-glow)" stroke="#00d4ff" stroke-width="4"/>
+  <rect x="230" y="250" width="54" height="420" rx="27" fill="url(#tube-glow)" stroke="#ffd426" stroke-width="3"/>
+  <rect x="1734" y="210" width="76" height="460" rx="38" fill="url(#tube-glow)" stroke="#00d4ff" stroke-width="4"/>
+
+  <!-- Floor Platform -->
+  <polygon points="0,780 1920,780 1920,1080 0,1080" fill="url(#lab-floor)"/>
+  <line x1="0" y1="780" x2="1920" y2="780" stroke="#00d4ff" stroke-width="4" stroke-opacity="0.6"/>
+  <ellipse cx="960" cy="830" rx="520" ry="38" fill="#00d4ff" fill-opacity="0.14" stroke="#00d4ff" stroke-opacity="0.4" stroke-width="3"/>
+</svg>

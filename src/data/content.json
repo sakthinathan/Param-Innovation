@@ -1,0 +1,188 @@
+{
+  "title": "DNA LAB – THE SUPERHUMAN EXPERIMENT",
+  "tagline": "WHAT IF WE COULD BORROW NATURE'S SUPERPOWERS?",
+  "scenes": [
+    {
+      "id": "attract",
+      "step": 1,
+      "type": "attract",
+      "bgm": "bgm_attract",
+      "title": "DNA LAB – THE SUPERHUMAN EXPERIMENT",
+      "tagline": "WHAT IF WE COULD BORROW NATURE'S SUPERPOWERS?",
+      "cta": "TAP TO START"
+    },
+    {
+      "id": "intro",
+      "step": 2,
+      "type": "story",
+      "bgm": "bgm_lab",
+      "heading": "Welcome to the DNA Lab!",
+      "env": "assets/env/env_lab_bg_main.svg",
+      "prop": "assets/props/prop_holo_dna.svg",
+      "beats": [
+        { "voId": "vo_s2_01", "wattson": "celebrate_wave", "bit": "hover_idle" },
+        { "voId": "vo_s2_02", "wattson": "idle_confident", "bit": "skeptical_stare" },
+        { "voId": "vo_s2_03", "wattson": "excited_explain", "bit": "hover_idle" },
+        { "voId": "vo_s2_04", "wattson": "goggles_experiment", "bit": "skeptical_stare" }
+      ]
+    },
+    {
+      "id": "experiment",
+      "step": 3,
+      "type": "story",
+      "bgm": "bgm_lab",
+      "heading": "The Human & Bird DNA Experiment",
+      "env": "assets/env/env_lab_bg_main.svg",
+      "prop": "assets/props/prop_super_synthesizer.svg",
+      "beats": [
+        { "voId": "vo_s3_01", "wattson": "goggles_experiment", "bit": "skeptical_stare" },
+        { "voId": "vo_s3_02", "wattson": "goggles_experiment", "bit": "hover_idle", "sfx": "sfx_confetti" },
+        { "voId": "vo_s3_03", "wattson": "confetti_shock", "bit": "facepalm_bot" }
+      ]
+    },
+    {
+      "id": "quiz_dna",
+      "step": 4,
+      "type": "quiz",
+      "bgm": "bgm_lab",
+      "question": "Can human and bird DNA create a flying human?",
+      "voPrompt": "vo_s4_prompt",
+      "voCorrect": "vo_s4_right",
+      "voWrong": "vo_s4_wrong",
+      "options": [
+        { "id": "wings", "text": "Humans automatically grow wings.", "correct": false },
+        { "id": "feathers", "text": "Humans automatically grow feathers.", "correct": false },
+        { "id": "cannot", "text": "DNA combination alone cannot create a flying human.", "correct": true }
+      ]
+    },
+    {
+      "id": "explanation",
+      "step": 5,
+      "type": "story",
+      "bgm": "bgm_lab",
+      "heading": "How DNA Really Works",
+      "env": "assets/env/env_lab_bg_main.svg",
+      "prop": "assets/props/prop_multi_gene.svg",
+      "beats": [
+        { "voId": "vo_s5_01", "wattson": "idle_confident", "bit": "scan_beam", "sfx": "sfx_scan" },
+        { "voId": "vo_s5_02", "wattson": "thoughtful_teach", "bit": "hover_idle" },
+        { "voId": "vo_s5_03", "wattson": "thoughtful_teach", "bit": "happy_sparkle" }
+      ]
+    },
+    {
+      "id": "gallery",
+      "step": 6,
+      "type": "gallery",
+      "bgm": "bgm_lab",
+      "heading": "Nature's Specialised Superpowers",
+      "voIntro": "vo_s6_intro",
+      "animals": [
+        {
+          "id": "eagle",
+          "name": "Eagle",
+          "img": "assets/animals/animal_eagle.svg",
+          "power": "Exceptional Eyesight",
+          "voExplain": "vo_s6_eagle",
+          "voReact": "vo_s6_eagle_react",
+          "explanation": "Eagles have densely packed light-sensing cells and specialised eye shapes to spot prey from kilometres away.",
+          "reaction": "Even with my goggles, I still misplace my keys on my own desk!"
+        },
+        {
+          "id": "cheetah",
+          "name": "Cheetah",
+          "img": "assets/animals/animal_cheetah.svg",
+          "power": "Speed & Acceleration",
+          "voExplain": "vo_s6_cheetah",
+          "voReact": "vo_s6_cheetah_react",
+          "explanation": "Cheetahs evolved flexible spines, fast-twitch muscles, and non-retractable claws for grip.",
+          "reaction": "My lab chair has wheels, which is almost as fast... until I hit the wall."
+        },
+        {
+          "id": "dolphin",
+          "name": "Dolphin",
+          "img": "assets/animals/animal_dolphin.svg",
+          "power": "Echolocation",
+          "voExplain": "vo_s6_dolphin",
+          "voReact": "vo_s6_dolphin_react",
+          "explanation": "Dolphins send high-frequency clicks and read returning echoes through specialised jaw and brain structures.",
+          "reaction": "Like biological sonar! Better than shouting 'hello?' in a dark hallway."
+        },
+        {
+          "id": "gecko",
+          "name": "Gecko",
+          "img": "assets/animals/animal_gecko.svg",
+          "power": "Specialised Climbing",
+          "voExplain": "vo_s6_gecko",
+          "voReact": "vo_s6_gecko_react",
+          "explanation": "Gecko toes have millions of microscopic hairs (setae) that use gentle molecular attraction to cling without glue.",
+          "reaction": "Incredible! And zero sticky tape residue on the lab ceiling!"
+        },
+        {
+          "id": "bat",
+          "name": "Bat",
+          "img": "assets/animals/animal_bat.svg",
+          "power": "Flight & Echolocation",
+          "voExplain": "vo_s6_bat",
+          "voReact": "vo_s6_bat_react",
+          "explanation": "Bats are the only mammals capable of true powered flight, combining elongated finger-bone wings with sharp sonar.",
+          "reaction": "Night-vision sound radar AND wings? Nature truly is the ultimate engineer!"
+        }
+      ]
+    },
+    {
+      "id": "intelligence",
+      "step": 7,
+      "type": "info",
+      "bgm": "bgm_lab",
+      "env": "assets/env/env_lab_bg_main.svg",
+      "prop": "assets/props/prop_holo_dna.svg",
+      "heading": "Human Intelligence & Collaboration",
+      "body": "Human intelligence, curiosity and collaboration allow us to understand nature, develop technologies and improve lives.",
+      "beats": [
+        { "voId": "vo_s7_01", "wattson": "excited_explain", "bit": "hover_idle" },
+        { "voId": "vo_s7_02", "wattson": "thoughtful_teach", "bit": "happy_sparkle" }
+      ]
+    },
+    {
+      "id": "vaccine",
+      "step": 8,
+      "type": "info",
+      "bgm": "bgm_lab",
+      "env": "assets/env/env_lab_bg_medical.svg",
+      "prop": "assets/props/prop_vaccine_blueprint.svg",
+      "heading": "Genetic Research & Vaccines",
+      "body": "Some vaccines use a harmless genetic instruction—like a practice blueprint—to train our immune system. Vaccines do NOT change your DNA or create hybrids.",
+      "beats": [
+        { "voId": "vo_s8_01", "wattson": "thoughtful_teach", "bit": "hover_idle" },
+        { "voId": "vo_s8_02", "wattson": "idle_confident", "bit": "address_visitor" }
+      ]
+    },
+    {
+      "id": "quiz_ethics",
+      "step": 9,
+      "type": "quiz",
+      "bgm": "bgm_lab",
+      "question": "Should scientists create anything they have the technology to create?",
+      "voPrompt": "vo_s9_prompt",
+      "voCorrect": "vo_s9_right",
+      "voWrong": "vo_s9_wrong",
+      "options": [
+        { "id": "yes", "text": "Yes, if we can build it, we should.", "correct": false },
+        { "id": "responsible", "text": "No — science must always consider safety, evidence, and ethics.", "correct": true },
+        { "id": "cool", "text": "Only if it looks cool in a lab.", "correct": false }
+      ]
+    },
+    {
+      "id": "final",
+      "step": 10,
+      "type": "final",
+      "bgm": "bgm_finale",
+      "banner": "THE GREATEST SUPERPOWER IS KNOWLEDGE. USE IT WISELY.",
+      "beats": [
+        { "voId": "vo_s10_01", "wattson": "celebrate_wave", "bit": "hover_idle" },
+        { "voId": "vo_s10_02", "wattson": "idle_confident", "bit": "facepalm_bot" }
+      ],
+      "cta": "PLAY AGAIN"
+    }
+  ]
+}

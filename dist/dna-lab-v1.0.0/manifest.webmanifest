@@ -1,0 +1,9 @@
+{
+  "name": "DNA LAB – The Superhuman Experiment",
+  "short_name": "DNA LAB",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0c1230",
+  "theme_color": "#25144a"
+}

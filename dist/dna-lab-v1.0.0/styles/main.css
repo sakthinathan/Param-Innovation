@@ -1,0 +1,562 @@
+:root {
+  --bg-navy: #0c1230;
+  --bg-purple: #25144a;
+  --surface-card: rgba(18, 25, 64, 0.92);
+  --electric-blue: #00d4ff;
+  --accent-yellow: #ffd426;
+  --accent-orange: #ff7a1a;
+  --accent-green: #2ee59d;
+  --text-white: #f7f9ff;
+  --text-muted: #b8c4e8;
+  --border-glow: rgba(0, 212, 255, 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050817;
+  color: var(--text-white);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  touch-action: manipulation;
+}
+
+#viewport-wrapper {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  flex-shrink: 0;
+  transform-origin: center center;
+  background: radial-gradient(circle at 65% 40%, #2d1b69 0%, var(--bg-purple) 38%, var(--bg-navy) 100%);
+  overflow: hidden;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.8);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Top Utility Bar */
+.utility-bar {
+  position: absolute;
+  top: 28px;
+  left: 48px;
+  width: 1824px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+}
+
+.brand-mini {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--accent-yellow);
+  text-shadow: 0 3px 0 #1b0f3a;
+}
+
+.progress-dots {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: rgba(10, 14, 38, 0.72);
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 2px solid rgba(0, 212, 255, 0.3);
+}
+
+.progress-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.progress-dot.done {
+  background: var(--electric-blue);
+}
+
+.progress-dot.active {
+  background: var(--accent-yellow);
+  transform: scale(1.35);
+  box-shadow: 0 0 12px var(--accent-yellow);
+}
+
+.utility-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.util-btn {
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  border: 3px solid rgba(0, 212, 255, 0.45);
+  background: rgba(12, 18, 48, 0.88);
+  color: var(--text-white);
+  font-size: 26px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.util-btn.active {
+  border-color: var(--accent-yellow);
+  color: var(--accent-yellow);
+}
+
+.util-btn:active {
+  transform: scale(0.94);
+}
+
+/* Main Scene Stage */
+.scene-root {
+  position: absolute;
+  top: 112px;
+  left: 48px;
+  width: 1824px;
+  height: 740px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.scene-root.attract-full {
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+/* Bottom Bar: Captions + Primary Actions */
+.bottom-bar {
+  position: absolute;
+  top: 868px;
+  left: 48px;
+  width: 1824px;
+  height: 184px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  z-index: 20;
+}
+
+.caption-bar {
+  flex: 1;
+  min-height: 108px;
+  padding: 20px 32px;
+  border-radius: 24px;
+  background: rgba(10, 14, 38, 0.9);
+  border: 2px solid rgba(0, 212, 255, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 32px;
+  line-height: 1.35;
+}
+
+.caption-speaker {
+  font-weight: 900;
+  color: var(--accent-yellow);
+  white-space: nowrap;
+}
+
+.caption-speaker.bit {
+  color: var(--electric-blue);
+}
+
+.caption-text {
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.action-bar {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* Primary & Secondary Touch Buttons */
+.btn-primary,
+.btn-secondary {
+  min-width: 280px;
+  height: 110px;
+  padding: 0 40px;
+  border-radius: 24px;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border: 4px solid #ffffff;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-yellow) 0%, var(--accent-orange) 100%);
+  color: #120c2c;
+  box-shadow: 0 10px 28px rgba(255, 122, 26, 0.45);
+}
+
+.btn-secondary {
+  background: rgba(18, 25, 64, 0.95);
+  color: var(--text-white);
+  border-color: var(--electric-blue);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.95);
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Scene Cards & Placeholder Visuals */
+.attract-screen {
+  width: 100%;
+  height: 100%;
+  padding: 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.attract-title {
+  font-size: 76px;
+  font-weight: 900;
+  color: var(--accent-yellow);
+  text-shadow: 0 6px 0 #1b0f3a, 0 0 32px rgba(0, 212, 255, 0.45);
+  margin: 0;
+}
+
+.attract-tagline {
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--electric-blue);
+  margin: 16px 0 0;
+  letter-spacing: 2px;
+}
+
+.placeholder-stage-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
+  border: 4px solid var(--border-glow);
+  background: var(--surface-card);
+  padding: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.scene-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(0, 212, 255, 0.18);
+  border: 2px solid var(--electric-blue);
+  color: var(--electric-blue);
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.scene-heading {
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--accent-yellow);
+  margin: 12px 0;
+}
+
+.scene-body {
+  font-size: 32px;
+  line-height: 1.45;
+  color: var(--text-white);
+}
+
+.character-placeholder-row {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.char-box {
+  flex: 1;
+  max-width: 520px;
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(37, 20, 74, 0.85);
+  border: 3px dashed rgba(255, 212, 38, 0.55);
+  text-align: center;
+}
+
+.char-box h3 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  color: var(--accent-yellow);
+}
+
+.char-box p {
+  margin: 0;
+  font-size: 24px;
+  color: var(--text-muted);
+}
+
+/* Quiz Options */
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.quiz-option-btn {
+  width: 100%;
+  min-height: 118px;
+  padding: 24px 36px;
+  border-radius: 24px;
+  border: 3px solid rgba(0, 212, 255, 0.5);
+  background: rgba(12, 18, 48, 0.9);
+  color: var(--text-white);
+  font-size: 32px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.1s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.quiz-option-btn:active {
+  transform: scale(0.98);
+}
+
+.quiz-option-btn.correct {
+  border-color: var(--accent-green);
+  background: rgba(46, 229, 157, 0.2);
+}
+
+.quiz-option-btn.incorrect {
+  border-color: var(--accent-orange);
+  background: rgba(255, 122, 26, 0.2);
+}
+
+/* Animal Gallery */
+.animal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  flex: 1;
+  align-items: stretch;
+  margin-top: 20px;
+}
+
+.animal-card {
+  border-radius: 24px;
+  border: 3px solid rgba(0, 212, 255, 0.45);
+  background: rgba(12, 18, 48, 0.92);
+  color: var(--text-white);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: center;
+}
+
+.animal-card.visited {
+  border-color: var(--accent-yellow);
+}
+
+.animal-emoji {
+  font-size: 84px;
+}
+
+.animal-name {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--accent-yellow);
+}
+
+.animal-power {
+  font-size: 22px;
+  color: var(--text-muted);
+}
+
+/* Modals */
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 8, 23, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal-card {
+  width: 780px;
+  padding: 48px;
+  border-radius: 32px;
+  background: var(--bg-purple);
+  border: 4px solid var(--accent-yellow);
+  text-align: center;
+}
+
+.modal-card h2 {
+  font-size: 46px;
+  color: var(--accent-yellow);
+  margin: 0 0 16px;
+}
+
+.modal-card p {
+  font-size: 30px;
+  margin: 0 0 28px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.countdown-track {
+  width: 100%;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.countdown-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--electric-blue);
+  transition: width 1s linear;
+}
+
+.idle-seconds {
+  font-size: 26px !important;
+  color: var(--electric-blue);
+  font-weight: 800;
+}
+
+.error-banner {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 20px 32px;
+  border-radius: 20px;
+  background: #611428;
+  border: 3px solid var(--accent-orange);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 28px;
+  z-index: 100;
+}
+
+/* Phase 6 Interactive Feedback, Reaction Cards & Confetti */
+.scene-enter {
+  animation: scene-fade-in 0.3s ease-out;
+}
+
+@keyframes scene-fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.feedback-banner {
+  margin-top: 20px;
+  padding: 20px 28px;
+  border-radius: 20px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.35;
+  border: 3px solid var(--electric-blue);
+  background: rgba(0, 212, 255, 0.14);
+}
+
+.feedback-banner.correct {
+  border-color: var(--accent-green);
+  background: rgba(46, 229, 157, 0.16);
+}
+
+.feedback-banner.nudge {
+  border-color: var(--accent-orange);
+  background: rgba(255, 122, 26, 0.16);
+}
+
+.reaction-card {
+  margin-top: 24px;
+  padding: 22px 28px;
+  border-radius: 20px;
+  background: rgba(37, 20, 74, 0.9);
+  border: 3px solid var(--accent-yellow);
+  font-size: 26px;
+  color: var(--accent-yellow);
+}
+
+.confetti-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 40;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -24px;
+  width: 16px;
+  height: 26px;
+  border-radius: 4px;
+  animation: confetti-fall 2.6s linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(1120px) rotate(540deg); opacity: 0; }
+}

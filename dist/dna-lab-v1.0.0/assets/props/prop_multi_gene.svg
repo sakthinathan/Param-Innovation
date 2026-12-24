@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">
+  <g stroke="#00d4ff" stroke-width="4" stroke-dasharray="8 6">
+    <line x1="320" y1="170" x2="130" y2="80"/>
+    <line x1="320" y1="170" x2="510" y2="80"/>
+    <line x1="320" y1="170" x2="130" y2="260"/>
+    <line x1="320" y1="170" x2="510" y2="260"/>
+  </g>
+  <!-- Center DNA Node -->
+  <circle cx="320" cy="170" r="56" fill="#25144a" stroke="#ffd426" stroke-width="5"/>
+  <text x="320" y="178" text-anchor="middle" fill="#ffd426" font-size="24" font-weight="900" font-family="sans-serif">GENES</text>
+  <!-- 4 Trait Nodes -->
+  <rect x="40" y="42" width="180" height="72" rx="18" fill="#0c1230" stroke="#00d4ff" stroke-width="4"/>
+  <text x="130" y="86" text-anchor="middle" fill="#f7f9ff" font-size="22" font-weight="800" font-family="sans-serif">Hollow Bones</text>
+
+  <rect x="420" y="42" width="180" height="72" rx="18" fill="#0c1230" stroke="#00d4ff" stroke-width="4"/>
+  <text x="510" y="86" text-anchor="middle" fill="#f7f9ff" font-size="22" font-weight="800" font-family="sans-serif">Flight Muscles</text>
+
+  <rect x="40" y="224" width="180" height="72" rx="18" fill="#0c1230" stroke="#00d4ff" stroke-width="4"/>
+  <text x="130" y="268" text-anchor="middle" fill="#f7f9ff" font-size="22" font-weight="800" font-family="sans-serif">Feathers</text>
+
+  <rect x="420" y="224" width="180" height="72" rx="18" fill="#0c1230" stroke="#00d4ff" stroke-width="4"/>
+  <text x="510" y="268" text-anchor="middle" fill="#f7f9ff" font-size="22" font-weight="800" font-family="sans-serif">Brain &amp; Nerves</text>
+</svg>

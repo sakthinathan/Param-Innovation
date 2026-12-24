@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="med-wall" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#193b6b"/>
+      <stop offset="55%" stop-color="#121e4a"/>
+      <stop offset="100%" stop-color="#080e24"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#med-wall)"/>
+  <circle cx="960" cy="430" r="340" fill="#00d4ff" fill-opacity="0.08" stroke="#2ee59d" stroke-opacity="0.3" stroke-width="4" stroke-dasharray="18 12"/>
+  <rect x="0" y="800" width="1920" height="280" fill="#0a122e"/>
+  <line x1="0" y1="800" x2="1920" y2="800" stroke="#2ee59d" stroke-width="4" stroke-opacity="0.5"/>
+</svg>

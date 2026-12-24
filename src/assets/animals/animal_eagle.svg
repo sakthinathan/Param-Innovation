@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220">
+  <circle cx="130" cy="110" r="96" fill="#1e1248" stroke="#00d4ff" stroke-width="4"/>
+  <!-- Eagle Head & Sharp Eye -->
+  <path d="M72 146 Q74 72 132 62 Q178 58 192 98 Q154 96 142 146 Z" fill="#f8fafc" stroke="#1b265e" stroke-width="4"/>
+  <path d="M168 88 Q210 92 204 122 Q182 114 166 116 Z" fill="#ffd426" stroke="#1b265e" stroke-width="4"/>
+  <circle cx="148" cy="88" r="10" fill="#ffd426" stroke="#1b265e" stroke-width="3"/>
+  <circle cx="150" cy="88" r="4" fill="#0c1230"/>
+  <!-- Vision Rings -->
+  <circle cx="148" cy="88" r="24" fill="none" stroke="#00d4ff" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <circle cx="148" cy="88" r="38" fill="none" stroke="#00d4ff" stroke-width="2" stroke-opacity="0.6"/>
+</svg>

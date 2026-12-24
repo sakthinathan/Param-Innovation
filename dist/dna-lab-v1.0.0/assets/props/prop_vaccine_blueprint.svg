@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260">
+  <!-- Step 1: Virus Blueprint -->
+  <rect x="20" y="30" width="200" height="200" rx="28" fill="#0c1230" stroke="#00d4ff" stroke-width="4"/>
+  <circle cx="120" cy="110" r="36" fill="#ff7a1a" stroke="#ffd426" stroke-width="4"/>
+  <text x="120" y="196" text-anchor="middle" fill="#f7f9ff" font-size="20" font-weight="800" font-family="sans-serif">1. Read Code</text>
+
+  <path d="M236 130 L270 130" stroke="#ffd426" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Step 2: Safe Genetic Blueprint -->
+  <rect x="280" y="30" width="200" height="200" rx="28" fill="#0c1230" stroke="#ffd426" stroke-width="4"/>
+  <rect x="342" y="74" width="76" height="76" rx="14" fill="#25144a" stroke="#00d4ff" stroke-width="4"/>
+  <line x1="358" y1="100" x2="402" y2="100" stroke="#ffd426" stroke-width="5"/>
+  <line x1="358" y1="122" x2="402" y2="122" stroke="#00d4ff" stroke-width="5"/>
+  <text x="380" y="196" text-anchor="middle" fill="#f7f9ff" font-size="20" font-weight="800" font-family="sans-serif">2. Safe Blueprint</text>
+
+  <path d="M496 130 L530 130" stroke="#2ee59d" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Step 3: Immune Shield -->
+  <rect x="540" y="30" width="200" height="200" rx="28" fill="#0c1230" stroke="#2ee59d" stroke-width="4"/>
+  <path d="M640 68 L684 86 L684 126 C684 152 640 168 640 168 C640 168 596 152 596 126 L596 86 Z" fill="#2ee59d" fill-opacity="0.25" stroke="#2ee59d" stroke-width="5"/>
+  <text x="640" y="196" text-anchor="middle" fill="#f7f9ff" font-size="20" font-weight="800" font-family="sans-serif">3. Immune Ready</text>
+</svg>
